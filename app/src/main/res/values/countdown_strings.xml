@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">倒记提醒</string>
+    <string name="countdown_subtitle">软件退出或清理后台后仍由系统按时提醒</string>
+    <string name="countdown_new">＋ 新建倒记提醒</string>
+    <string name="countdown_list_title">提醒记录</string>
+    <string name="countdown_empty">暂无倒记提醒，点击上方按钮新建</string>
+    <string name="countdown_permission_ready">系统提醒已就绪</string>
+    <string name="countdown_permission_attention">需要完善系统提醒权限</string>
+    <string name="countdown_permission_detail_ready">精确闹钟和到期弹窗均由系统管理；关闭软件不影响已设置提醒。</string>
+    <string name="countdown_permission_detail_fallback">未授权精确闹钟时仍会安排提醒，但到期时间可能被系统延后。</string>
+    <string name="countdown_exact_settings">精确提醒权限</string>
+    <string name="countdown_popup_settings">弹窗/通知设置</string>
+    <string name="countdown_editor_new">新建倒记提醒</string>
+    <string name="countdown_editor_edit">编辑倒记提醒</string>
+    <string name="countdown_title_hint">提醒名称</string>
+    <string name="countdown_note_hint">补充说明（可选）</string>
+    <string name="countdown_select_date">选择日期</string>
+    <string name="countdown_select_time">选择时间</string>
+    <string name="countdown_save">保存提醒</string>
+    <string name="countdown_cancel">取消</string>
+    <string name="countdown_edit">编辑</string>
+    <string name="countdown_delete">删除</string>
+    <string name="countdown_delete_title">删除倒记提醒</string>
+    <string name="countdown_delete_message">删除后系统将同时取消这条到期提醒。</string>
+    <string name="countdown_delete_confirm">删除</string>
+    <string name="countdown_invalid_title">请输入提醒名称</string>
+    <string name="countdown_invalid_time">到期时间必须晚于当前时间</string>
+    <string name="countdown_saved_exact">已保存，将按设定时间精确提醒</string>
+    <string name="countdown_saved_fallback">已保存；请授权“精确提醒权限”以避免系统延后</string>
+    <string name="countdown_exact_permission_explanation">为了在软件关闭和省电待机时仍准时弹出提醒，需要允许 Ty 使用“闹钟和提醒”。</string>
+    <string name="countdown_go_settings">前往系统设置</string>
+    <string name="countdown_status_upcoming">剩余 %1$s</string>
+    <string name="countdown_status_due">已到期</string>
+    <string name="countdown_status_finished">已提醒</string>
+    <string name="countdown_time_format">到期：%1$s</string>
+    <string name="countdown_notification_channel">Ty 倒记到期提醒</string>
+    <string name="countdown_notification_channel_description">高优先级到期弹窗与通知；可在系统设置中关闭</string>
+    <string name="countdown_notification_due">倒计时已到期，请及时处理。</string>
+    <string name="countdown_alert_header">倒记提醒到期</string>
+    <string name="countdown_alert_acknowledge">我知道了</string>
+    <string name="countdown_day_hour_minute">%1$d天 %2$d小时 %3$d分</string>
+    <string name="countdown_hour_minute_second">%1$d小时 %2$d分 %3$d秒</string>
+    <string name="countdown_minute_second">%1$d分 %2$d秒</string>
+</resources>

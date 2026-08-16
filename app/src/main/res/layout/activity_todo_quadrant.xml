@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/todo_quadrant_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ty_background"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/todo_quadrant_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="←"
+            android:textAllCaps="false"
+            android:textSize="26sp" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/todo_quadrant_title"
+            android:textColor="@color/ty_text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="2"
+        android:padding="8dp"
+        android:rowCount="2">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_todo_section"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/todo_quadrant_one" android:textColor="@color/todo_quadrant_one" android:textSize="15sp" android:textStyle="bold" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/todo_quadrant_one_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/todo_quadrant_one_empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/todo_quadrant_empty" android:textColor="@color/ty_text_secondary" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_todo_section"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/todo_quadrant_two" android:textColor="@color/todo_quadrant_two" android:textSize="15sp" android:textStyle="bold" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/todo_quadrant_two_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/todo_quadrant_two_empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/todo_quadrant_empty" android:textColor="@color/ty_text_secondary" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_todo_section"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/todo_quadrant_three" android:textColor="@color/todo_quadrant_three" android:textSize="15sp" android:textStyle="bold" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/todo_quadrant_three_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/todo_quadrant_three_empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/todo_quadrant_empty" android:textColor="@color/ty_text_secondary" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_todo_section"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/todo_quadrant_four" android:textColor="@color/todo_quadrant_four" android:textSize="15sp" android:textStyle="bold" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/todo_quadrant_four_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/todo_quadrant_four_empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/todo_quadrant_empty" android:textColor="@color/ty_text_secondary" />
+        </LinearLayout>
+    </GridLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:background="@color/ty_surface"
+        android:elevation="8dp"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/todo_quadrant_title"
+            android:textColor="@color/ty_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/todo_quadrant_add"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_todo_fab"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="+"
+            android:textAllCaps="false"
+            android:textColor="@color/ty_white"
+            android:textSize="30sp" />
+    </LinearLayout>
+</LinearLayout>

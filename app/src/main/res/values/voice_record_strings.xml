@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_recorder_title">新建语音记录</string>
+    <string name="voice_recorder_back">返回</string>
+    <string name="voice_record_start">开始录音</string>
+    <string name="voice_record_stop">停止并保存</string>
+    <string name="voice_record_help">开始后可返回首页或切换应用，录音会在后台继续。点击“停止并保存”后，将生成 AAC/M4A 文件并加入文件记录。</string>
+    <string name="voice_record_microphone_symbol">●</string>
+    <string name="voice_record_timer_default">00:00</string>
+    <string name="voice_record_category_none">当前类别：未分类</string>
+    <string name="voice_record_category_named">当前类别：%1$s</string>
+    <string name="voice_record_category_id">当前类别 ID：%1$d</string>
+    <string name="voice_record_status_ready">准备录音</string>
+    <string name="voice_record_status_requesting_permission">正在请求麦克风权限…</string>
+    <string name="voice_record_status_preparing">正在准备录音…</string>
+    <string name="voice_record_status_recording">正在录音</string>
+    <string name="voice_record_status_recording_background">正在录音，可切换到后台继续</string>
+    <string name="voice_record_status_saving">正在停止并保存…</string>
+    <string name="voice_record_status_saved">语音记录已保存</string>
+    <string name="voice_record_permission_denied">未获得麦克风权限，无法开始录音。</string>
+    <string name="voice_record_permission_denied_permanently">麦克风权限已被禁止，请在系统设置中允许后重试。</string>
+    <string name="voice_record_start_failed">无法开始录音：%1$s</string>
+    <string name="voice_record_too_short">录音时间过短，未生成语音记录。</string>
+    <string name="voice_record_empty_file">录音文件为空，未保存记录。</string>
+    <string name="voice_record_save_success">语音记录已保存。</string>
+    <string name="voice_record_save_failed">语音记录保存失败：%1$s</string>
+    <string name="voice_record_runtime_error">录音发生错误（%1$d/%2$d），本次录音未保存。</string>
+    <string name="voice_record_discard_title">放弃本次录音？</string>
+    <string name="voice_record_discard_message">返回将停止录音并删除尚未保存的临时文件。</string>
+    <string name="voice_record_discard_confirm">放弃录音</string>
+    <string name="voice_record_background_title">录音正在运行</string>
+    <string name="voice_record_background_message">返回后录音可以继续在后台运行，也可以放弃本次录音。</string>
+    <string name="voice_record_continue_background">后台继续</string>
+    <string name="voice_record_background_continues">录音正在后台继续</string>
+    <string name="voice_record_unknown_error">未知录音错误</string>
+    <string name="voice_record_notification_channel">后台录音</string>
+    <string name="voice_record_notification_channel_desc">显示 Ty 正在使用麦克风录音</string>
+    <string name="voice_record_notification_title">Ty 正在录音</string>
+    <string name="voice_record_notification_text">录音在后台继续，点击可返回录音页面</string>
+    <string name="voice_record_notification_saving">正在停止并保存语音记录</string>
+    <string name="voice_record_notification_stop">停止并保存</string>
+</resources>

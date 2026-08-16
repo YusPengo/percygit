@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composition_photo_title">图片拼图布局</string>
+    <string name="composition_video_title">视频顺序拼接布局</string>
+    <string name="composition_photo_instruction">选择一个视窗后，单指拖动图片、双指缩放；可调整顺序和横向、纵向、方形拼图模板。</string>
+    <string name="composition_video_instruction">视频按编号顺序依次播放，不是多视频同时画面。选择片段后单指移动、双指缩放，设置该片段的裁切视窗和成片方向。</string>
+    <string name="composition_horizontal">横屏 16:9</string>
+    <string name="composition_vertical">竖屏 9:16</string>
+    <string name="composition_square">方形 1:1</string>
+    <string name="composition_move_before">前移</string>
+    <string name="composition_move_after">后移</string>
+    <string name="composition_reset_viewport">重置视窗</string>
+    <string name="composition_no_selection">点击视窗选择媒体</string>
+    <string name="composition_selected_item">已选择第 %1$d/%2$d 项</string>
+    <string name="composition_loading_preview">正在准备布局预览…</string>
+    <string name="composition_save_photo">保存拼图</string>
+    <string name="composition_save_video">保存顺序拼接视频</string>
+    <string name="composition_photo_saving">正在生成图片拼图…</string>
+    <string name="composition_video_progress">正在生成顺序拼接视频：%1$d%%</string>
+    <string name="composition_photo_saved">拼图已保存到 Pictures/Ty/Edited</string>
+    <string name="composition_video_saved">顺序拼接视频已保存到 Movies/Ty/Edited</string>
+    <string name="composition_save_failed">保存失败：%1$s</string>
+    <string name="composition_photo_count_error">请选择 2 至 9 张图片</string>
+    <string name="composition_video_count_error">请选择 2 至 9 个视频</string>
+    <string name="composition_editor_unavailable">无法打开拼接布局编辑页</string>
+</resources>

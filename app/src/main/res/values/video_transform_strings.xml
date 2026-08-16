@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_mosaic">马赛克</string>
+    <string name="video_rotate_90">旋转90°</string>
+    <string name="video_crop">画面裁剪</string>
+    <string name="video_crop_apply">应用裁剪</string>
+    <string name="video_crop_applied">视频裁剪范围已更新，导出时会真正裁剪画面。</string>
+    <string name="video_crop_too_small">裁剪后的画面宽高不能小于16像素。</string>
+    <string name="video_crop_full">完整画面</string>
+    <string name="video_crop_custom">自定义</string>
+    <string name="video_trim">分割剪辑</string>
+    <string name="video_trim_title">设置保留片段</string>
+    <string name="video_trim_reset">恢复完整视频</string>
+    <string name="video_trim_start_ms">开始时间（毫秒）</string>
+    <string name="video_trim_end_ms">结束时间（毫秒）</string>
+    <string name="video_trim_invalid">剪辑时间无效：开始时间必须小于结束时间，且范围不能超出视频时长。</string>
+    <string name="video_trim_updated">保留片段已设置为 %1$s–%2$s</string>
+    <string name="video_rotation_updated">视频输出方向已旋转至 %1$d°</string>
+    <string name="video_transform_status_default">旋转：0°　保留：完整视频　裁剪：完整画面</string>
+    <string name="video_transform_status">旋转：%1$d°　保留：%2$s–%3$s　裁剪：%4$s</string>
+</resources>

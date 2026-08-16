@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_export_save_local">保存到本地</string>
+    <string name="record_export_bluetooth">蓝牙</string>
+    <string name="record_export_wechat">微信</string>
+    <string name="record_export_wecom">企业微信</string>
+    <string name="record_export_other">其他应用</string>
+    <string name="record_export_cancel">取消</string>
+    <string name="record_export_chooser_title">选择分享应用</string>
+    <string name="record_export_clip_label">Ty 文件记录</string>
+    <string name="record_export_target_bluetooth">蓝牙</string>
+    <string name="record_export_target_wechat">微信</string>
+    <string name="record_export_target_wecom">企业微信</string>
+    <string name="record_export_target_other">其他应用</string>
+    <string name="record_export_bluetooth_unavailable">未检测到可用的蓝牙分享服务</string>
+    <string name="record_export_app_unavailable">%1$s未安装或不支持分享此文件</string>
+    <string name="record_export_no_share_application">未检测到可以分享此文件的应用</string>
+    <string name="record_export_prepare_failed">无法准备分享文件：%1$s</string>
+    <string name="record_export_share_failed">无法打开%1$s：%2$s</string>
+</resources>

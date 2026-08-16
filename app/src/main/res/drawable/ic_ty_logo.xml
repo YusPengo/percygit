@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 透明内部，细黑色圆角外框。 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M26,14 L82,14 A12,12 0,0 1,94 26 L94,82 A12,12 0,0 1,82 94 L26,94 A12,12 0,0 1,14 82 L14,26 A12,12 0,0 1,26 14 Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <!-- Ty 先画极细黑色轮廓，再画白色主体，浅色桌面上仍可辨认。 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,32 L65,32 L65,40 L53,40 L53,75 L44,75 L44,40 L32,40 Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M61,47 L69,66 C72,73 76,72 79,47 M79,47 L72,75 C70,83 66,87 58,86"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M61,47 L69,66 C72,73 76,72 79,47 M79,47 L72,75 C70,83 66,87 58,86"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+</vector>

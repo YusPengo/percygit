@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_editor_title">文字记录编辑</string>
+    <string name="document_editor_edit">编辑</string>
+    <string name="document_editor_preview">预览</string>
+    <string name="document_editor_rename">重命名</string>
+    <string name="document_editor_category">类别</string>
+    <string name="document_editor_save">保存</string>
+    <string name="document_editor_export">导出</string>
+    <string name="document_editor_word_hint">输入 Word 文档正文；每一行保存为一个段落</string>
+    <string name="document_editor_excel_hint">点击单元格输入内容，表格可横向和纵向滚动</string>
+    <string name="document_editor_excel_grid_description">Excel 单元格编辑表格</string>
+    <string name="document_editor_excel_grid_limit">已达到 Excel 表格 50000 个单元格或 200 万字符的编辑上限</string>
+    <string name="document_editor_pdf_hint">输入 PDF 正文；保存时自动分页排版</string>
+    <string name="document_editor_format">格式：%1$s</string>
+    <string name="document_editor_format_pdf_read_only">格式：PDF · 只读</string>
+    <string name="document_editor_format_excel_read_only">格式：XLSX · 只读保护</string>
+    <string name="document_editor_category_value">类别：%1$s</string>
+    <string name="document_editor_saved">文档已保存</string>
+    <string name="document_editor_save_failed">文档保存失败：%1$s</string>
+    <string name="document_editor_load_failed">无法读取文字记录</string>
+    <string name="document_editor_unsaved_title">存在未保存修改</string>
+    <string name="document_editor_unsaved_message">是否先保存当前内容？</string>
+    <string name="document_editor_save_and_exit">保存并退出</string>
+    <string name="document_editor_discard">放弃修改</string>
+    <string name="document_editor_pdf_import_notice">导入 PDF 为只读文件，可预览、重命名、分类和导出，原始页面与排版不会被修改。</string>
+    <string name="document_editor_pdf_read_only">导入 PDF 为只读文件，不能编辑或覆盖保存</string>
+    <string name="document_editor_excel_read_only_error">该 Excel 超过安全编辑上限，已切换为只读保护。原文件未被修改，可继续预览记录信息、重命名、分类或导出。</string>
+    <string name="document_editor_excel_read_only">Excel 处于只读保护状态，不能覆盖保存</string>
+    <string name="document_editor_excel_draft_restored">已恢复上次未保存的 Excel 草稿</string>
+    <string name="document_editor_excel_draft_discarded">未保存的 Excel 草稿无效，已恢复最近一次成功保存的内容</string>
+    <string name="document_editor_pdf_preview_limit">PDF 仅预览前 %1$d 页</string>
+    <string name="document_editor_preview_failed">预览失败：%1$s</string>
+    <string name="document_editor_processing">正在处理文档…</string>
+</resources>

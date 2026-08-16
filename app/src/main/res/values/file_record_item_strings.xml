@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_record_format_docx">Word · DOCX</string>
+    <string name="file_record_format_xlsx">Excel · XLSX</string>
+    <string name="file_record_format_pdf">PDF</string>
+    <string name="file_record_format_pdf_read_only">PDF · 只读</string>
+    <string name="file_record_format_audio">语音</string>
+    <string name="file_record_format_video">视频</string>
+    <string name="file_record_format_photo">照片</string>
+    <string name="file_record_format_file">文件 · %1$s</string>
+    <string name="file_record_format_unknown">文件</string>
+    <string name="file_record_uncategorized">未分类</string>
+    <string name="file_record_category_value">类别：%1$s</string>
+    <string name="file_record_modified_value">修改时间：%1$s</string>
+    <string name="file_record_duration_value">时长：%1$s</string>
+    <string name="file_record_duration_unknown">--:--</string>
+    <string name="file_record_action_rename">重命名</string>
+    <string name="file_record_action_category">分类</string>
+    <string name="file_record_action_export">导出</string>
+    <string name="file_record_action_delete">删除</string>
+    <string name="file_record_name_description">打开并编辑 %1$s；按住 2 秒可重命名</string>
+    <string name="file_record_name_description_read_only">打开并预览只读文件 %1$s；按住 2 秒可重命名</string>
+    <string name="file_record_action_description">%1$s：%2$s</string>
+    <string name="file_record_thumbnail_description">文件缩略图</string>
+</resources>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/record_export_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_editor_dialog"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="18dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="10dp">
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_record_export_local"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_record_export_option"
+        android:gravity="center_vertical|start"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:stateListAnimator="@null"
+        android:text="@string/record_export_save_local"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_text_primary"
+        android:textSize="17sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_record_export_bluetooth"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_record_export_option"
+        android:gravity="center_vertical|start"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:stateListAnimator="@null"
+        android:text="@string/record_export_bluetooth"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_text_primary"
+        android:textSize="17sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_record_export_wechat"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_record_export_option"
+        android:gravity="center_vertical|start"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:stateListAnimator="@null"
+        android:text="@string/record_export_wechat"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_text_primary"
+        android:textSize="17sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_record_export_wecom"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_record_export_option"
+        android:gravity="center_vertical|start"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:stateListAnimator="@null"
+        android:text="@string/record_export_wecom"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_text_primary"
+        android:textSize="17sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_record_export_other"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_record_export_option"
+        android:gravity="center_vertical|start"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:stateListAnimator="@null"
+        android:text="@string/record_export_other"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_text_primary"
+        android:textSize="17sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_record_export_cancel"
+        android:layout_width="wrap_content"
+        android:layout_height="52dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="8dp"
+        android:background="@android:color/transparent"
+        android:minWidth="72dp"
+        android:minHeight="48dp"
+        android:stateListAnimator="@null"
+        android:text="@string/record_export_cancel"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_primary"
+        android:textSize="17sp" />
+
+</LinearLayout>
