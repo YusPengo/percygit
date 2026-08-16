@@ -1,6 +1,6 @@
-# Ty 10.9.2-debug 最终验证记录
+# Ty 10.9.4-debug 源码构建记录（完整功能验证截至 10.9.2）
 
-文档更新日期：2026-08-15
+文档更新日期：2026-08-16
 
 ## 1. 构建环境
 
@@ -10,24 +10,24 @@
 - CameraX 1.4.2
 - AndroidX Media3 1.9.4
 - ML Kit Barcode 17.3.0 / 中文 OCR 16.0.1 / Object Detection 17.0.2 / Image Labeling 17.0.9 / ZXing Core 3.5.4
-- 最终测试 APK：`deliverables\Ty-10.9.2-debug.apk`，136,913,607 字节
+- 当前构建 APK：`deliverables\Ty-10.9.4-debug.apk`，136,951,131 字节
 
 ## 2. 构建与静态检查
 
 | 检查项 | 结果 |
 |---|---|
-| 当前源码版本 | 通过：versionCode 32 / versionName 10.9.2 |
+| 当前源码版本 | 通过：versionCode 34 / versionName 10.9.4 |
 | APK 包名 | 通过：`com.percy.typhoto` |
 | SDK | 通过：min 29 / target 35 / compile 35 |
 | `:app:compileDebugJavaWithJavac` | 通过 |
 | `:app:assembleDebug` | 通过 |
-| `:app:lintDebug` | 通过：0 Fatal、0 Error、165 个非阻断警告；剩余主要为既有竖屏锁定、API、依赖和可访问性提示 |
+| `:app:lintDebug` | 通过：0 Fatal、0 Error、168 个非阻断警告；剩余主要为既有竖屏锁定、API、依赖和可访问性提示 |
 | `:app:testDebugUnitTest` | 正常完成；项目无单元测试源码，结果为 `NO-SOURCE` |
 | ZIP 对齐 | 通过：`zipalign -c -v 4` |
 | APK 签名 | 通过：APK Signature Scheme v2，Android Debug 证书，1 个签名者 |
-| 最终 APK SHA-256 | `6E38761ED27675640F8D683A57C2051DD646EE55548A22F92A5B6A7CB611B5E8` |
+| 最终 APK SHA-256 | `E202B413C92681589800661F163790959EECAA89DF885AFC0A77AF3BBB6B4682` |
 
-5.0.0–10.5.0 章节保留历史回归证据；第 22–27 节记录 10.6.0 相机控制、10.7.0 倒记提醒、10.8.0 录屏截图基线、10.9.0 历史捕获区方案、10.9.1 完整画面修复以及 10.9.2 控制栏常驻和播放声音验证。
+5.0.0–10.5.0 章节保留历史回归证据；第 22–27 节记录 10.6.0 相机控制、10.7.0 倒记提醒、10.8.0 录屏截图基线、10.9.0 历史捕获区方案、10.9.1 完整画面修复以及 10.9.2 控制栏常驻和播放声音验证。10.9.4 已完成本节所列源码构建、Lint 和测试任务；10.9.3–10.9.4 的新增交互尚未形成独立真机验收章节，不将其表述为已完成 Redmi Turbo 4 Pro 真机验收。
 
 ## 3. 模拟器与界面适配
 

@@ -1,16 +1,16 @@
 # Ty 照片、视频、文件记录、扫描、识物、待办、倒记提醒与录屏截图 Android App
 
-版本：`10.9.2`  
+版本：`10.9.4`  
 应用包名：`com.percy.typhoto`  
 项目位置：`D:\Codex Project\Ty`
 
 ## 交付物
 
-- 调试安装包：`deliverables\Ty-10.9.2-debug.apk`（136,913,607 字节）
+- 调试安装包：`deliverables\Ty-10.9.4-debug.apk`（136,951,131 字节，本地交付物，不提交到 Git）
 - SHA-256 校验文件：`deliverables\SHA256.txt`
 - 详细验证记录：`TEST_REPORT.md`
 
-最终 APK 的 SHA-256 为 `6E38761ED27675640F8D683A57C2051DD646EE55548A22F92A5B6A7CB611B5E8`，并已记录在 `deliverables\SHA256.txt`。APK 已通过 ZIP 对齐、APK Signature Scheme v2 签名及覆盖安装检查。调试安装包使用 Android Debug 证书签名，只适合功能验收；正式发布前必须改用用户自己的发布证书重新签名。
+最终 APK 的 SHA-256 为 `E202B413C92681589800661F163790959EECAA89DF885AFC0A77AF3BBB6B4682`，并已记录在 `deliverables\SHA256.txt`。调试安装包使用 Android Debug 证书签名，只适合功能验收；正式发布前必须改用用户自己的发布证书重新签名。
 
 ## 已实现功能
 
