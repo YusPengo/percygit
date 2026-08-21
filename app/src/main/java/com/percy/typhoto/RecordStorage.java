@@ -55,13 +55,14 @@ public final class RecordStorage {
     private static final String MIME_XLSX =
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     private static final String MIME_PDF = "application/pdf";
+    private static final String MIME_MARKDOWN = "text/markdown";
 
     private static final Pattern INVALID_FILE_NAME =
             Pattern.compile("[\\\\/:*?\"<>|\\p{Cntrl}]");
     private static final Pattern SAFE_EXTENSION =
             Pattern.compile("[A-Za-z0-9]{1,10}");
     private static final Set<String> KNOWN_RECORD_EXTENSIONS = new HashSet<>(Arrays.asList(
-            "docx", "xlsx", "pdf",
+            "docx", "xlsx", "pdf", "md", "markdown",
             "mp3", "m4a", "aac", "wav", "ogg", "flac", "amr", "opus",
             "mp4", "mov", "mkv", "webm", "3gp", "m4v", "avi",
             "jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif"));
@@ -806,6 +807,13 @@ public final class RecordStorage {
                     MIME_PDF,
                     "pdf");
         }
+        if (MIME_MARKDOWN.equals(mime) || "text/x-markdown".equals(mime)) {
+            return new SourceDescription(
+                    FileRecordEntry.KIND_DOCUMENT,
+                    FileRecordEntry.FORMAT_MARKDOWN,
+                    MIME_MARKDOWN,
+                    "md");
+        }
         if (mime.startsWith("audio/")) {
             String safeExtension = mediaExtension(extension, mime, true);
             return new SourceDescription(
@@ -850,6 +858,13 @@ public final class RecordStorage {
                     FileRecordEntry.FORMAT_PDF,
                     MIME_PDF,
                     "pdf");
+        }
+        if ("md".equals(extension) || "markdown".equals(extension)) {
+            return new SourceDescription(
+                    FileRecordEntry.KIND_DOCUMENT,
+                    FileRecordEntry.FORMAT_MARKDOWN,
+                    MIME_MARKDOWN,
+                    "md");
         }
         if (AUDIO_EXTENSIONS.contains(extension)) {
             String safeExtension = mediaExtension(extension, mime, true);
@@ -1151,8 +1166,9 @@ public final class RecordStorage {
         }
         if (!FileRecordEntry.FORMAT_DOCX.equals(value)
                 && !FileRecordEntry.FORMAT_XLSX.equals(value)
-                && !FileRecordEntry.FORMAT_PDF.equals(value)) {
-            throw new IOException("仅支持 DOCX、XLSX 和 PDF 文档");
+                && !FileRecordEntry.FORMAT_PDF.equals(value)
+                && !FileRecordEntry.FORMAT_MARKDOWN.equals(value)) {
+            throw new IOException("仅支持 DOCX、XLSX、PDF 和 Markdown 文档");
         }
         return value;
     }
@@ -1164,6 +1180,9 @@ public final class RecordStorage {
         if (FileRecordEntry.FORMAT_XLSX.equals(format)) {
             return "新建Excel文档";
         }
+        if (FileRecordEntry.FORMAT_MARKDOWN.equals(format)) {
+            return "新建Markdown文档";
+        }
         return "新建PDF文档";
     }
 
@@ -1173,6 +1192,9 @@ public final class RecordStorage {
         }
         if (FileRecordEntry.FORMAT_XLSX.equals(format)) {
             return MIME_XLSX;
+        }
+        if (FileRecordEntry.FORMAT_MARKDOWN.equals(format)) {
+            return MIME_MARKDOWN;
         }
         return MIME_PDF;
     }

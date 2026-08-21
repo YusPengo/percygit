@@ -367,7 +367,7 @@ public final class MainActivity extends AppCompatActivity {
         addPersistedSearchTarget(scan, "scan_continue", R.string.scan_continue,
                 "连续扫码 相机识别 手输 OCR 相册导入", this::openScanHome);
         addPersistedSearchTarget(scan, "scan_create_document", R.string.scan_create_document,
-                "OCR扫描文档 连续拍照 扫描一本书 PDF Word TXT 图片包", this::openScanHome);
+                "OCR扫描 单拍 连拍 连续拍照 扫描一本书 原色 黑白 PDF Word 文件夹", this::openScanHome);
         HomeFeature objectRecognition = addHomeFeature(
                 FEATURE_OBJECT_RECOGNITION,
                 R.id.home_feature_object_recognition,

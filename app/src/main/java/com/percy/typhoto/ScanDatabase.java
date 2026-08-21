@@ -76,7 +76,7 @@ public final class ScanDatabase extends SQLiteOpenHelper {
         values.put("parent_id", Math.max(0, parentId));
         values.put("name", clean(name, type == ScanRecordFile.TYPE_FOLDER
                 ? "新建文件夹" : type == ScanRecordFile.TYPE_OCR_DOCUMENT
-                ? "OCR扫描文档" : "扫码记录"));
+                ? "OCR扫描" : "扫码记录"));
         values.put("type", type);
         values.put("creator", "本机用户");
         values.put("created_at", now);

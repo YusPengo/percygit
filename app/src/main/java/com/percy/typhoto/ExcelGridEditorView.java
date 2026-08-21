@@ -68,6 +68,7 @@ public final class ExcelGridEditorView extends FrameLayout {
     private int selectedColumn = -1;
     private boolean syncingEditor;
     private boolean editingEnabled = true;
+    private boolean darkMode;
     @Nullable
     private OnContentChangedListener contentChangedListener;
     @Nullable
@@ -294,6 +295,19 @@ public final class ExcelGridEditorView extends FrameLayout {
         sheetSurface.setEnabled(enabled && isEnabled());
     }
 
+    /** 将表格表面与单元格输入框切换为文档编辑页的白天/暗黑配色。 */
+    public void setDarkMode(boolean enabled) {
+        darkMode = enabled;
+        int surface = enabled ? 0xFF171B22
+                : ContextCompat.getColor(getContext(), R.color.ty_surface);
+        int text = enabled ? 0xFFF4F7FB
+                : ContextCompat.getColor(getContext(), R.color.ty_text_primary);
+        setBackgroundColor(surface);
+        cellEditor.setTextColor(text);
+        cellEditor.setBackground(selectedCellBackground());
+        sheetSurface.updateColors();
+    }
+
     /** 提交当前输入并关闭软键盘，供切换到预览页时使用。 */
     public void finishEditing() {
         InputMethodManager keyboard = (InputMethodManager)
@@ -516,7 +530,8 @@ public final class ExcelGridEditorView extends FrameLayout {
     @NonNull
     private GradientDrawable selectedCellBackground() {
         GradientDrawable background = new GradientDrawable();
-        background.setColor(ContextCompat.getColor(getContext(), R.color.ty_surface));
+        background.setColor(darkMode ? 0xFF171B22
+                : ContextCompat.getColor(getContext(), R.color.ty_surface));
         background.setStroke(dp(2), ContextCompat.getColor(getContext(), R.color.ty_primary));
         return background;
     }
@@ -573,9 +588,6 @@ public final class ExcelGridEditorView extends FrameLayout {
             setContentDescription(
                     context.getString(R.string.document_editor_excel_grid_description));
 
-            headerBackgroundPaint.setColor(0xFFF2F4F7);
-            gridLinePaint.setColor(
-                    ContextCompat.getColor(context, R.color.ty_divider));
             gridLinePaint.setStyle(Paint.Style.STROKE);
             gridLinePaint.setStrokeWidth(dp(1));
             selectedPaint.setColor(
@@ -583,14 +595,22 @@ public final class ExcelGridEditorView extends FrameLayout {
             selectedPaint.setStyle(Paint.Style.STROKE);
             selectedPaint.setStrokeWidth(dp(2));
 
-            headerTextPaint.setColor(
-                    ContextCompat.getColor(context, R.color.ty_text_secondary));
             headerTextPaint.setTextSize(dp(13));
             headerTextPaint.setTypeface(
                     Typeface.create("sans-serif", Typeface.BOLD));
-            cellTextPaint.setColor(
-                    ContextCompat.getColor(context, R.color.ty_text_primary));
             cellTextPaint.setTextSize(dp(14));
+            updateColors();
+        }
+
+        private void updateColors() {
+            headerBackgroundPaint.setColor(darkMode ? 0xFF242A34 : 0xFFF2F4F7);
+            gridLinePaint.setColor(darkMode ? 0xFF475467
+                    : ContextCompat.getColor(getContext(), R.color.ty_divider));
+            headerTextPaint.setColor(darkMode ? 0xFFCBD5E1
+                    : ContextCompat.getColor(getContext(), R.color.ty_text_secondary));
+            cellTextPaint.setColor(darkMode ? 0xFFF4F7FB
+                    : ContextCompat.getColor(getContext(), R.color.ty_text_primary));
+            invalidate();
         }
 
         @Override
@@ -599,7 +619,8 @@ public final class ExcelGridEditorView extends FrameLayout {
             if (!canvas.getClipBounds(clip)) {
                 return;
             }
-            canvas.drawColor(ContextCompat.getColor(getContext(), R.color.ty_surface));
+            canvas.drawColor(darkMode ? 0xFF171B22
+                    : ContextCompat.getColor(getContext(), R.color.ty_surface));
 
             int startColumn = Math.max(
                     0, (clip.left - rowHeaderWidth) / cellWidth);

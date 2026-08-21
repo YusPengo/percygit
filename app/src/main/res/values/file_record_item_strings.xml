@@ -4,6 +4,7 @@
     <string name="file_record_format_xlsx">Excel · XLSX</string>
     <string name="file_record_format_pdf">PDF</string>
     <string name="file_record_format_pdf_read_only">PDF · 只读</string>
+    <string name="file_record_format_markdown">Markdown · MD</string>
     <string name="file_record_format_audio">语音</string>
     <string name="file_record_format_video">视频</string>
     <string name="file_record_format_photo">照片</string>

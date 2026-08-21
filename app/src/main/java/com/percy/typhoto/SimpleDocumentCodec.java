@@ -1,11 +1,23 @@
 package com.percy.typhoto;
 
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.pdf.PdfDocument;
 import android.graphics.pdf.PdfRenderer;
 import android.os.ParcelFileDescriptor;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.AlignmentSpan;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.BulletSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
 import android.util.AtomicFile;
 import android.util.Xml;
 
@@ -57,12 +69,14 @@ public final class SimpleDocumentCodec {
     public static final String FORMAT_DOCX = "docx";
     public static final String FORMAT_XLSX = "xlsx";
     public static final String FORMAT_PDF = "pdf";
+    public static final String FORMAT_MARKDOWN = "md";
 
     private static final String MIME_DOCX =
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     private static final String MIME_XLSX =
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     private static final String MIME_PDF = "application/pdf";
+    private static final String MIME_MARKDOWN = "text/markdown";
 
     private static final String WORD_NAMESPACE =
             "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
@@ -114,8 +128,10 @@ public final class SimpleDocumentCodec {
             writeDocx(file, safeTitle, safeText);
         } else if (FORMAT_XLSX.equals(normalizedFormat)) {
             writeXlsx(file, safeTitle, safeText);
-        } else {
+        } else if (FORMAT_PDF.equals(normalizedFormat)) {
             writePdf(file, safeTitle, safeText);
+        } else {
+            writeMarkdown(file, safeText);
         }
     }
 
@@ -135,8 +151,11 @@ public final class SimpleDocumentCodec {
         if (FORMAT_XLSX.equals(normalizedFormat)) {
             return readXlsx(file);
         }
-        validatePdfOrThrow(file);
-        return "";
+        if (FORMAT_PDF.equals(normalizedFormat)) {
+            validatePdfOrThrow(file);
+            return "";
+        }
+        return readMarkdown(file);
     }
 
     /**
@@ -153,8 +172,10 @@ public final class SimpleDocumentCodec {
                 readDocx(file);
             } else if (FORMAT_XLSX.equals(normalizedFormat)) {
                 readXlsx(file);
-            } else {
+            } else if (FORMAT_PDF.equals(normalizedFormat)) {
                 validatePdfOrThrow(file);
+            } else {
+                readMarkdown(file);
             }
             return true;
         } catch (IOException | RuntimeException error) {
@@ -207,6 +228,36 @@ public final class SimpleDocumentCodec {
         parts.put("xl/_rels/workbook.xml.rels", workbookRelationshipsXml());
         parts.put("xl/worksheets/sheet1.xml", worksheetXml(text));
         writeZipAtomically(file, parts);
+    }
+
+    private static void writeMarkdown(File file, String text) throws IOException {
+        byte[] bytes = (text.isEmpty() ? "\n" : text).getBytes(StandardCharsets.UTF_8);
+        if (bytes.length > MAX_ZIP_ENTRY_BYTES) {
+            throw new IOException("Markdown 文档超过 20 MB 安全上限");
+        }
+        atomicWrite(file, output -> output.write(bytes));
+    }
+
+    @NonNull
+    private static String readMarkdown(File file) throws IOException {
+        if (file.length() > MAX_ZIP_ENTRY_BYTES) {
+            throw new IOException("Markdown 文档超过 20 MB 安全上限");
+        }
+        ByteArrayOutputStream output = new ByteArrayOutputStream(
+                (int) Math.min(file.length(), 64L * 1024L));
+        byte[] buffer = new byte[COPY_BUFFER_SIZE];
+        try (InputStream input = new BufferedInputStream(new FileInputStream(file))) {
+            int count;
+            while ((count = input.read(buffer)) >= 0) {
+                output.write(buffer, 0, count);
+                if (output.size() > MAX_ZIP_ENTRY_BYTES) {
+                    throw new IOException("Markdown 文档超过 20 MB 安全上限");
+                }
+            }
+        }
+        String text = new String(output.toByteArray(), StandardCharsets.UTF_8);
+        ensureTextSize(text, "正文");
+        return text;
     }
 
     private static void writePdf(File file, String title, String text) throws IOException {
@@ -428,14 +479,28 @@ public final class SimpleDocumentCodec {
         xml.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
                 .append("<w:document xmlns:w=\"").append(WORD_NAMESPACE).append("\">")
                 .append("<w:body>");
-        List<String> paragraphs = splitLines(text);
-        if (paragraphs.isEmpty()) {
-            paragraphs.add("");
-        }
-        for (String paragraph : paragraphs) {
+        Spanned styled = DocumentRichText.decode(text);
+        int paragraphStart = 0;
+        while (paragraphStart <= styled.length()) {
+            int paragraphEnd = paragraphStart;
+            while (paragraphEnd < styled.length()
+                    && styled.charAt(paragraphEnd) != '\r'
+                    && styled.charAt(paragraphEnd) != '\n') {
+                paragraphEnd++;
+            }
             xml.append("<w:p>");
-            appendDocxRuns(xml, paragraph);
+            appendDocxParagraphProperties(xml, styled, paragraphStart, paragraphEnd);
+            appendDocxRuns(xml, styled, paragraphStart, paragraphEnd);
             xml.append("</w:p>");
+            if (paragraphEnd >= styled.length()) {
+                break;
+            }
+            if (styled.charAt(paragraphEnd) == '\r'
+                    && paragraphEnd + 1 < styled.length()
+                    && styled.charAt(paragraphEnd + 1) == '\n') {
+                paragraphEnd++;
+            }
+            paragraphStart = paragraphEnd + 1;
         }
         xml.append("<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/>")
                 .append("<w:pgMar w:top=\"1440\" w:right=\"1440\" w:bottom=\"1440\" ")
@@ -445,26 +510,140 @@ public final class SimpleDocumentCodec {
         return xml.toString();
     }
 
-    private static void appendDocxRuns(StringBuilder xml, String paragraph) {
-        int segmentStart = 0;
-        for (int index = 0; index < paragraph.length(); index++) {
-            if (paragraph.charAt(index) != '\t') {
-                continue;
-            }
-            appendDocxTextRun(xml, paragraph.substring(segmentStart, index));
-            xml.append("<w:r><w:tab/></w:r>");
-            segmentStart = index + 1;
+    private static void appendDocxParagraphProperties(
+            StringBuilder xml, Spanned text, int start, int end) {
+        int queryEnd = Math.min(text.length(), Math.max(start + 1, end));
+        AlignmentSpan[] alignments = queryEnd > start
+                ? text.getSpans(start, queryEnd, AlignmentSpan.class)
+                : new AlignmentSpan[0];
+        LeadingMarginSpan[] margins = queryEnd > start
+                ? text.getSpans(start, queryEnd, LeadingMarginSpan.class)
+                : new LeadingMarginSpan[0];
+        BulletSpan[] bullets = queryEnd > start
+                ? text.getSpans(start, queryEnd, BulletSpan.class)
+                : new BulletSpan[0];
+        if (alignments.length == 0 && margins.length == 0 && bullets.length == 0) {
+            return;
         }
-        appendDocxTextRun(xml, paragraph.substring(segmentStart));
+        xml.append("<w:pPr>");
+        if (alignments.length > 0) {
+            Layout.Alignment alignment = alignments[alignments.length - 1].getAlignment();
+            String value = alignment == Layout.Alignment.ALIGN_CENTER ? "center"
+                    : alignment == Layout.Alignment.ALIGN_OPPOSITE ? "right" : "left";
+            xml.append("<w:jc w:val=\"").append(value).append("\"/>");
+        }
+        int indent = 0;
+        if (margins.length > 0) {
+            indent = Math.max(0, margins[margins.length - 1].getLeadingMargin(true));
+        }
+        if (bullets.length > 0) {
+            indent = Math.max(indent, 32);
+        }
+        if (indent > 0) {
+            xml.append("<w:ind w:left=\"")
+                    .append(Math.min(7200, indent * 15))
+                    .append("\"/>");
+        }
+        xml.append("</w:pPr>");
+        if (bullets.length > 0) {
+            appendDocxTextRun(xml, "•\t", "");
+        }
     }
 
-    private static void appendDocxTextRun(StringBuilder xml, String value) {
+    private static void appendDocxRuns(
+            StringBuilder xml, Spanned text, int start, int end) {
+        int segmentStart = start;
+        while (segmentStart < end) {
+            if (text.charAt(segmentStart) == '\t') {
+                xml.append("<w:r><w:tab/></w:r>");
+                segmentStart++;
+                continue;
+            }
+            int transition = text.nextSpanTransition(segmentStart, end, Object.class);
+            int tab = indexOf(text, '\t', segmentStart, transition);
+            int segmentEnd = tab >= 0 ? tab : transition;
+            String properties = docxRunProperties(text, segmentStart, segmentEnd);
+            appendDocxTextRun(xml, text.subSequence(segmentStart, segmentEnd).toString(), properties);
+            segmentStart = segmentEnd;
+        }
+    }
+
+    private static String docxRunProperties(Spanned text, int start, int end) {
+        int queryEnd = Math.min(text.length(), Math.max(start + 1, end));
+        if (queryEnd <= start) {
+            return "";
+        }
+        StringBuilder properties = new StringBuilder();
+        boolean bold = false;
+        boolean italic = false;
+        for (StyleSpan span : text.getSpans(start, queryEnd, StyleSpan.class)) {
+            bold |= span.getStyle() == Typeface.BOLD || span.getStyle() == Typeface.BOLD_ITALIC;
+            italic |= span.getStyle() == Typeface.ITALIC || span.getStyle() == Typeface.BOLD_ITALIC;
+        }
+        if (bold) properties.append("<w:b/>");
+        if (italic) properties.append("<w:i/>");
+        if (text.getSpans(start, queryEnd, UnderlineSpan.class).length > 0) {
+            properties.append("<w:u w:val=\"single\"/>");
+        }
+        if (text.getSpans(start, queryEnd, StrikethroughSpan.class).length > 0) {
+            properties.append("<w:strike/>");
+        }
+        AbsoluteSizeSpan[] sizes = text.getSpans(start, queryEnd, AbsoluteSizeSpan.class);
+        if (sizes.length > 0) {
+            int halfPoints = Math.max(16, Math.min(144, sizes[sizes.length - 1].getSize() * 2));
+            properties.append("<w:sz w:val=\"").append(halfPoints).append("\"/>");
+            properties.append("<w:szCs w:val=\"").append(halfPoints).append("\"/>");
+        }
+        ForegroundColorSpan[] colors =
+                text.getSpans(start, queryEnd, ForegroundColorSpan.class);
+        if (colors.length > 0) {
+            properties.append("<w:color w:val=\"")
+                    .append(rgbHex(colors[colors.length - 1].getForegroundColor()))
+                    .append("\"/>");
+        }
+        BackgroundColorSpan[] backgrounds =
+                text.getSpans(start, queryEnd, BackgroundColorSpan.class);
+        if (backgrounds.length > 0) {
+            properties.append("<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"")
+                    .append(rgbHex(backgrounds[backgrounds.length - 1].getBackgroundColor()))
+                    .append("\"/>");
+        }
+        return properties.toString();
+    }
+
+    private static int indexOf(CharSequence text, char needle, int start, int end) {
+        for (int index = start; index < end; index++) {
+            if (text.charAt(index) == needle) return index;
+        }
+        return -1;
+    }
+
+    private static String rgbHex(int color) {
+        return String.format(Locale.ROOT, "%02X%02X%02X",
+                Color.red(color), Color.green(color), Color.blue(color));
+    }
+
+    private static void appendDocxTextRun(
+            StringBuilder xml, String value, String properties) {
         if (value.isEmpty()) {
             return;
         }
-        xml.append("<w:r><w:t xml:space=\"preserve\">")
+        xml.append("<w:r>");
+        if (properties != null && !properties.isEmpty()) {
+            xml.append("<w:rPr>").append(properties).append("</w:rPr>");
+        }
+        if ("\t".equals(value)) {
+            xml.append("<w:tab/>");
+        } else if (value.endsWith("\t")) {
+            xml.append("<w:t xml:space=\"preserve\">")
+                    .append(xmlEscape(value.substring(0, value.length() - 1)))
+                    .append("</w:t><w:tab/>");
+        } else {
+            xml.append("<w:t xml:space=\"preserve\">")
                 .append(xmlEscape(value))
-                .append("</w:t></w:r>");
+                .append("</w:t>");
+        }
+        xml.append("</w:r>");
     }
 
     private static String xlsxContentTypesXml() {
@@ -1406,6 +1585,12 @@ public final class SimpleDocumentCodec {
         }
         if (FORMAT_PDF.equals(value) || MIME_PDF.equals(value)) {
             return FORMAT_PDF;
+        }
+        if (FORMAT_MARKDOWN.equals(value)
+                || "markdown".equals(value)
+                || MIME_MARKDOWN.equals(value)
+                || "text/x-markdown".equals(value)) {
+            return FORMAT_MARKDOWN;
         }
         throw new IOException("不支持的文档格式：" + format);
     }

@@ -1,6 +1,6 @@
-# Ty 10.9.4-debug 源码构建记录（完整功能验证截至 10.9.2）
+# Ty 10.11.0-debug 源码构建记录（完整功能验证截至 10.9.2）
 
-文档更新日期：2026-08-16
+文档更新日期：2026-08-22
 
 ## 1. 构建环境
 
@@ -10,24 +10,24 @@
 - CameraX 1.4.2
 - AndroidX Media3 1.9.4
 - ML Kit Barcode 17.3.0 / 中文 OCR 16.0.1 / Object Detection 17.0.2 / Image Labeling 17.0.9 / ZXing Core 3.5.4
-- 当前构建 APK：`deliverables\Ty-10.9.4-debug.apk`，136,951,131 字节
+- 当前构建 APK：`deliverables\Ty-10.11.0-debug.apk`，137,044,915 字节
 
 ## 2. 构建与静态检查
 
 | 检查项 | 结果 |
 |---|---|
-| 当前源码版本 | 通过：versionCode 34 / versionName 10.9.4 |
+| 当前源码版本 | 通过：versionCode 36 / versionName 10.11.0 |
 | APK 包名 | 通过：`com.percy.typhoto` |
 | SDK | 通过：min 29 / target 35 / compile 35 |
 | `:app:compileDebugJavaWithJavac` | 通过 |
 | `:app:assembleDebug` | 通过 |
-| `:app:lintDebug` | 通过：0 Fatal、0 Error、168 个非阻断警告；剩余主要为既有竖屏锁定、API、依赖和可访问性提示 |
+| `:app:lintDebug` | 通过：0 Fatal、0 Error、169 个非阻断警告；剩余主要为既有竖屏锁定、API、依赖和可访问性提示 |
 | `:app:testDebugUnitTest` | 正常完成；项目无单元测试源码，结果为 `NO-SOURCE` |
 | ZIP 对齐 | 通过：`zipalign -c -v 4` |
 | APK 签名 | 通过：APK Signature Scheme v2，Android Debug 证书，1 个签名者 |
-| 最终 APK SHA-256 | `E202B413C92681589800661F163790959EECAA89DF885AFC0A77AF3BBB6B4682` |
+| 最终 APK SHA-256 | `D176990128E270808EA7EEC00D67FDFC367406215C299DE5A3CBE86FC83DCF02` |
 
-5.0.0–10.5.0 章节保留历史回归证据；第 22–27 节记录 10.6.0 相机控制、10.7.0 倒记提醒、10.8.0 录屏截图基线、10.9.0 历史捕获区方案、10.9.1 完整画面修复以及 10.9.2 控制栏常驻和播放声音验证。10.9.4 已完成本节所列源码构建、Lint 和测试任务；10.9.3–10.9.4 的新增交互尚未形成独立真机验收章节，不将其表述为已完成 Redmi Turbo 4 Pro 真机验收。
+5.0.0–10.5.0 章节保留历史回归证据；第 22–27 节记录 10.6.0 相机控制、10.7.0 倒记提醒、10.8.0 录屏截图基线、10.9.0 历史捕获区方案、10.9.1 完整画面修复以及 10.9.2 控制栏常驻和播放声音验证。10.10.0 已完成本节所列源码构建、Lint 和测试任务；10.9.3–10.10.0 的新增交互尚未形成独立真机验收章节，不将其表述为已完成 Redmi Turbo 4 Pro 真机验收。
 
 ## 3. 模拟器与界面适配
 
@@ -568,7 +568,34 @@ Movies/Ty/Edited/TY_CONCAT_EDIT_20260725_145408_555.mp4    4.1.0 拼接置顶
 | 运行稳定性 | 通过；授权、双音频确认、控制栏常驻、控制栏停止、合成、应用内播放、覆盖安装及冷启动未发现本应用 `FATAL EXCEPTION` 或 ANR |
 | 验证证据 | `validation/screen-capture-recording-overlay-10.9.2.png`、`screen-capture-video-playing-10.9.2.png`、`screen-capture-overlay-audio-output-10.9.2.mp4`、`home-final-10.9.2.png` |
 
-## 28. 未验证与风险
+## 28. Ty 10.10.0 文档编辑器与主题功能源码验证
+
+| 验证项 | 结果 |
+|---|---|
+| 紧凑整屏编辑 | 通过源码与资源构建；顶部栏 52dp、文件信息 48dp、主操作栏 44dp，编辑工作区使用剩余整屏高度；“格式”和“更多”工具栏按需展开，不再依赖横向滚动显示主操作 |
+| Word 基础工具 | 通过编译；实现撤销/恢复、标题 1–3、正文、粗体、斜体、下划线、删除线、字号、字色、高亮、左/中/右对齐、项目符号和缩进；富文本通过 Ty 内部格式持久化并转换为 DOCX 运行属性 |
+| Markdown | 通过编译；新建与导入支持 `.md`、`text/markdown` 和 `text/x-markdown`，预览支持标题、列表、引用、粗体、行内代码和代码块 |
+| 白天/暗黑模式 | 通过编译；Word、Excel、新建 PDF 与 Markdown 共用持久化主题开关，编辑表面、预览文字、Excel 网格、顶部栏与系统栏同步切换 |
+| PDF 边界 | 保持既有约束；新建 PDF 可编辑，导入 PDF 继续只读，预览保留文档白色页面，不反色破坏原始内容 |
+| 干净构建 | `clean assembleDebug lintDebug testDebugUnitTest` 通过；Lint 0 Fatal、0 Error、168 个非阻断警告，单元测试任务 `NO-SOURCE` |
+| APK | `Ty-10.10.0-debug.apk`，138,024,931 字节；SHA-256 `E5815BA47AC82FCCAD9CD843F71C93BCC1F21BA512A4C2A8F7B8B0B06107ACE3` |
+| 运行验收 | 未执行；当前 `emulator-5554` 为 `offline`，本节不声明界面点击、真实 DOCX 外部应用显示或 Redmi Turbo 4 Pro 真机适配已经验收 |
+
+## 29. Ty 10.11.0 OCR 扫描与 Word 归档源码验证
+
+| 验证项 | 结果 |
+|---|---|
+| 入口名称 | 通过资源检查；新增菜单、默认名称和列表类型统一显示“OCR扫描” |
+| 单拍与连拍 | 通过编译；进入相机前选择单拍/连拍，拍摄页可切换，单拍成功后自动返回，连拍点击完成后返回 |
+| 拍摄方向 | 通过源码检查；CameraX `targetRotation` 跟随物理方向，保存后按 EXIF 旋转规范化图片像素 |
+| 原色与扫描黑白 | 通过编译；拍摄页可选择原色或扫描黑白，扫描黑白使用局部自适应二值化输出纯白背景和黑色文字/线条，不使用普通灰度；PDF 导出分别提供原色 PDF 与扫描黑白 PDF |
+| PDF 命名 | 通过编译；保存 PDF 前先输入名称，再调用 Android 系统文件创建器选择路径 |
+| Word 归档 | 通过编译；可新建 DOCX 或把本次单拍/连拍页面的 OCR 文字追加到已有 DOCX，并保留已有 Ty 富文本内容 |
+| Word 文件夹 | 通过编译；复用文件记录类别作为 Word 文件夹，支持未分类、选择、新建和重命名 |
+| 构建与 APK | `clean assembleDebug lintDebug testDebugUnitTest` 通过；Lint 0 Fatal、0 Error、169 个非阻断警告，单元测试任务 `NO-SOURCE`；APK 137,044,915 字节 |
+| 运行验收 | 未执行；本节不声明 Redmi Turbo 4 Pro 真机方向、相机、系统文件选择器或外部 Word 显示已经验收 |
+
+## 30. 未验证与风险
 
 - 未在 Redmi Turbo 4 Pro / HyperOS 真机验证前后摄切换、横竖取景方向、打孔/状态栏区域、录音质量、蓝牙、微信及企业微信接收。
 - 模拟器以无实体音频设备方式运行，因此未对录像现场声音质量作结论。

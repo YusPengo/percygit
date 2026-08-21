@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
 import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
@@ -36,7 +37,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -46,6 +49,8 @@ public final class ScanDocumentActivity extends AppCompatActivity
     public static final String EXTRA_FILE_ID = "scan_document_file_id";
 
     private String pendingExportFormat;
+    private String pendingExportName;
+    private int recentCapturePageCount;
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private final ActivityResultLauncher<String[]> imagePicker = registerForActivityResult(
             new ActivityResultContracts.OpenMultipleDocuments(), this::startImport);
@@ -53,9 +58,23 @@ public final class ScanDocumentActivity extends AppCompatActivity
             new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null
                         && result.getData().getData() != null && pendingExportFormat != null) {
-                    writeExport(result.getData().getData(), pendingExportFormat);
+                    writeExport(result.getData().getData(), pendingExportFormat,
+                            pendingExportName == null ? "" : pendingExportName);
                 }
                 pendingExportFormat = null;
+                pendingExportName = null;
+            });
+    private final ActivityResultLauncher<Intent> captureLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                refresh();
+                if (result.getResultCode() == Activity.RESULT_OK
+                        && result.getData() != null
+                        && result.getData().getIntExtra(
+                        ScanDocumentCaptureActivity.EXTRA_ADDED_PAGES, 0) > 0) {
+                    recentCapturePageCount = result.getData().getIntExtra(
+                            ScanDocumentCaptureActivity.EXTRA_ADDED_PAGES, 0);
+                    showAfterCaptureMenu();
+                }
             });
 
     private ScanDatabase database;
@@ -129,9 +148,49 @@ public final class ScanDocumentActivity extends AppCompatActivity
     }
 
     private void openCapture() {
-        Intent intent = new Intent(this, ScanDocumentCaptureActivity.class);
-        intent.putExtra(ScanDocumentCaptureActivity.EXTRA_FILE_ID, fileId);
-        startActivity(intent);
+        String[] modes = {getString(R.string.scan_document_capture_mode_single),
+                getString(R.string.scan_document_capture_mode_continuous)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_capture_mode_title)
+                .setItems(modes, (dialog, which) -> showCaptureColorMenu(
+                        which == 0 ? ScanDocumentCaptureActivity.MODE_SINGLE
+                                : ScanDocumentCaptureActivity.MODE_CONTINUOUS))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void showCaptureColorMenu(String captureMode) {
+        String[] colors = {getString(R.string.scan_document_color_original),
+                getString(R.string.scan_document_color_bw)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_color_mode_title)
+                .setItems(colors, (dialog, which) -> {
+                    Intent intent = new Intent(this, ScanDocumentCaptureActivity.class);
+                    intent.putExtra(ScanDocumentCaptureActivity.EXTRA_FILE_ID, fileId);
+                    intent.putExtra(ScanDocumentCaptureActivity.EXTRA_CAPTURE_MODE, captureMode);
+                    intent.putExtra(ScanDocumentCaptureActivity.EXTRA_COLOR_MODE,
+                            which == 0 ? ScanDocumentCaptureActivity.COLOR_ORIGINAL
+                                    : ScanDocumentCaptureActivity.COLOR_BLACK_WHITE);
+                    captureLauncher.launch(intent);
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void showAfterCaptureMenu() {
+        String[] actions = {
+                getString(R.string.scan_document_after_capture_pdf_color),
+                getString(R.string.scan_document_after_capture_pdf_bw),
+                getString(R.string.scan_document_after_capture_word),
+                getString(R.string.scan_document_after_capture_later)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_after_capture_title)
+                .setItems(actions, (dialog, which) -> {
+                    if (which == 0) promptPdfName(ScanDocumentStorage.FORMAT_PDF);
+                    else if (which == 1) promptPdfName(ScanDocumentStorage.FORMAT_PDF_BW);
+                    else if (which == 2) showWordTargetMenu();
+                })
+                .show();
     }
 
     private void startImport(List<Uri> uris) {
@@ -358,10 +417,12 @@ public final class ScanDocumentActivity extends AppCompatActivity
             return;
         }
         String[] labels = {getString(R.string.scan_document_format_pdf),
+                getString(R.string.scan_document_format_pdf_bw),
                 getString(R.string.scan_document_format_docx),
                 getString(R.string.scan_document_format_txt),
                 getString(R.string.scan_document_format_zip)};
-        String[] formats = {ScanDocumentStorage.FORMAT_PDF, ScanDocumentStorage.FORMAT_DOCX,
+        String[] formats = {ScanDocumentStorage.FORMAT_PDF,
+                ScanDocumentStorage.FORMAT_PDF_BW, ScanDocumentStorage.FORMAT_DOCX,
                 ScanDocumentStorage.FORMAT_TXT, ScanDocumentStorage.FORMAT_ZIP};
         new AlertDialog.Builder(this).setTitle(R.string.scan_document_format_title)
                 .setItems(labels, (dialog, which) -> {
@@ -373,18 +434,52 @@ public final class ScanDocumentActivity extends AppCompatActivity
     }
 
     private void chooseExportDestination(String format) {
+        if (ScanDocumentStorage.FORMAT_PDF.equals(format)
+                || ScanDocumentStorage.FORMAT_PDF_BW.equals(format)) {
+            promptPdfName(format);
+            return;
+        }
+        launchExportDestination(format, file.name);
+    }
+
+    private void promptPdfName(String format) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(file == null ? "OCR扫描" : file.name);
+        input.setSelection(input.length());
+        int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+        input.setPadding(padding, 0, padding, 0);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_pdf_name)
+                .setView(input)
+                .setPositiveButton(R.string.confirm, (dialog, which) -> {
+                    String name = input.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        Toast.makeText(this, R.string.name_empty, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    launchExportDestination(format, name);
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void launchExportDestination(String format, String name) {
         pendingExportFormat = format;
+        pendingExportName = safeFileName(name);
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType(ScanDocumentStorage.mimeType(format));
-        intent.putExtra(Intent.EXTRA_TITLE, safeFileName(file.name) + "." + format);
+        intent.putExtra(Intent.EXTRA_TITLE, pendingExportName + "."
+                + ScanDocumentStorage.extension(format));
         exportDestination.launch(intent);
     }
 
-    private void writeExport(Uri destination, String format) {
+    private void writeExport(Uri destination, String format, String requestedName) {
         setBusy(true, getString(R.string.scan_document_export));
         List<ScanDocumentPage> pages = database.queryDocumentPages(fileId);
-        String documentName = file.name;
+        String documentName = requestedName == null || requestedName.trim().isEmpty()
+                ? file.name : requestedName.trim();
         ioExecutor.execute(() -> {
             try {
                 File generated = ScanDocumentStorage.createExport(
@@ -411,6 +506,243 @@ public final class ScanDocumentActivity extends AppCompatActivity
                 });
             }
         });
+    }
+
+    private void showWordTargetMenu() {
+        if (database.queryDocumentPages(fileId).isEmpty()) {
+            Toast.makeText(this, R.string.scan_document_no_pages, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] actions = {
+                getString(R.string.scan_document_word_new),
+                getString(R.string.scan_document_word_existing),
+                getString(R.string.scan_document_word_folder_new),
+                getString(R.string.scan_document_word_folder_rename)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_target_title)
+                .setItems(actions, (dialog, which) -> {
+                    if (which == 0) showWordFolderSelection();
+                    else if (which == 1) showExistingWordDocuments();
+                    else if (which == 2) promptNewWordFolder(true);
+                    else showRenameWordFolder();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void showWordFolderSelection() {
+        List<RecordCategory> categories = FileRecordDatabase.getInstance(this).queryCategories();
+        String[] labels = new String[categories.size() + 2];
+        labels[0] = getString(R.string.scan_document_word_folder_none);
+        labels[1] = "＋ " + getString(R.string.scan_document_word_folder_new);
+        for (int index = 0; index < categories.size(); index++) {
+            labels[index + 2] = categories.get(index).getName();
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_folder_select)
+                .setItems(labels, (dialog, which) -> {
+                    if (which == 0) promptNewWordName(0L);
+                    else if (which == 1) promptNewWordFolder(true);
+                    else promptNewWordName(categories.get(which - 2).getId());
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void promptNewWordName(long categoryId) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(file == null ? "OCR扫描" : file.name);
+        input.setSelection(input.length());
+        int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+        input.setPadding(padding, 0, padding, 0);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_name)
+                .setView(input)
+                .setPositiveButton(R.string.confirm, (dialog, which) -> {
+                    String name = input.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        Toast.makeText(this, R.string.name_empty, Toast.LENGTH_SHORT).show();
+                    } else {
+                        saveNewWordDocument(name, categoryId);
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void saveNewWordDocument(String name, long categoryId) {
+        List<ScanDocumentPage> pages = wordSourcePages();
+        String content = ScanDocumentStorage.buildOcrText(pages);
+        setBusy(true, getString(R.string.scan_document_export));
+        ioExecutor.execute(() -> {
+            try {
+                FileRecordEntry created = RecordStorage.createDocument(
+                        this, FileRecordEntry.FORMAT_DOCX, name, categoryId, content);
+                runOnUiThread(() -> {
+                    setBusy(false, null);
+                    recentCapturePageCount = 0;
+                    Toast.makeText(this, getString(
+                            R.string.scan_document_word_saved_new, created.getName()),
+                            Toast.LENGTH_LONG).show();
+                });
+            } catch (Throwable error) {
+                runOnUiThread(() -> showWordFailure(error));
+            }
+        });
+    }
+
+    private void showExistingWordDocuments() {
+        FileRecordDatabase records = FileRecordDatabase.getInstance(this);
+        List<FileRecordEntry> all = records.queryRecords(FileRecordEntry.KIND_DOCUMENT, 0L);
+        List<FileRecordEntry> wordDocuments = new ArrayList<>();
+        for (FileRecordEntry entry : all) {
+            if (FileRecordEntry.FORMAT_DOCX.equals(entry.getFormat())) wordDocuments.add(entry);
+        }
+        if (wordDocuments.isEmpty()) {
+            Toast.makeText(this, R.string.scan_document_word_no_existing,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Map<Long, String> categoryNames = new HashMap<>();
+        for (RecordCategory category : records.queryCategories()) {
+            categoryNames.put(category.getId(), category.getName());
+        }
+        String[] labels = new String[wordDocuments.size()];
+        for (int index = 0; index < wordDocuments.size(); index++) {
+            FileRecordEntry entry = wordDocuments.get(index);
+            String folder = categoryNames.get(entry.getCategoryId());
+            labels[index] = entry.getName() + "　[" + (folder == null
+                    ? getString(R.string.scan_document_word_folder_none) : folder) + "]";
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_existing)
+                .setItems(labels, (dialog, which) -> appendToWordDocument(
+                        wordDocuments.get(which).getId()))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void appendToWordDocument(long recordId) {
+        List<ScanDocumentPage> pages = wordSourcePages();
+        String addition = ScanDocumentStorage.buildOcrText(pages);
+        setBusy(true, getString(R.string.scan_document_export));
+        ioExecutor.execute(() -> {
+            try {
+                FileRecordEntry target = FileRecordDatabase.getInstance(this).getRecord(recordId);
+                if (target == null || !FileRecordEntry.FORMAT_DOCX.equals(target.getFormat())) {
+                    throw new IOException("目标 Word 文档已不存在");
+                }
+                SpannableStringBuilder merged = new SpannableStringBuilder(
+                        DocumentRichText.decode(target.getEditableText()));
+                if (merged.length() > 0) merged.append("\n\n");
+                merged.append(addition);
+                FileRecordEntry saved = RecordStorage.saveDocument(
+                        this, target, DocumentRichText.encode(merged));
+                runOnUiThread(() -> {
+                    setBusy(false, null);
+                    recentCapturePageCount = 0;
+                    Toast.makeText(this, getString(
+                            R.string.scan_document_word_saved_existing, saved.getName()),
+                            Toast.LENGTH_LONG).show();
+                });
+            } catch (Throwable error) {
+                runOnUiThread(() -> showWordFailure(error));
+            }
+        });
+    }
+
+    private List<ScanDocumentPage> wordSourcePages() {
+        List<ScanDocumentPage> all = database.queryDocumentPages(fileId);
+        if (recentCapturePageCount <= 0 || recentCapturePageCount >= all.size()) return all;
+        return new ArrayList<>(all.subList(all.size() - recentCapturePageCount, all.size()));
+    }
+
+    private void promptNewWordFolder(boolean createDocumentAfter) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setSelection(0);
+        int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+        input.setPadding(padding, 0, padding, 0);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_folder_name)
+                .setView(input)
+                .setPositiveButton(R.string.confirm, (dialog, which) -> {
+                    String name = input.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        Toast.makeText(this, R.string.name_empty, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    try {
+                        long categoryId = FileRecordDatabase.getInstance(this).addCategory(name);
+                        Toast.makeText(this, getString(
+                                R.string.scan_document_word_folder_created, name),
+                                Toast.LENGTH_SHORT).show();
+                        if (createDocumentAfter) promptNewWordName(categoryId);
+                    } catch (Throwable error) {
+                        Toast.makeText(this, getString(
+                                R.string.scan_document_word_folder_failed, message(error)),
+                                Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void showRenameWordFolder() {
+        List<RecordCategory> categories = FileRecordDatabase.getInstance(this).queryCategories();
+        if (categories.isEmpty()) {
+            Toast.makeText(this, R.string.scan_document_word_folder_new,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] labels = new String[categories.size()];
+        for (int index = 0; index < categories.size(); index++) {
+            labels[index] = categories.get(index).getName();
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_folder_rename_title)
+                .setItems(labels, (dialog, which) -> promptRenameWordFolder(categories.get(which)))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void promptRenameWordFolder(RecordCategory category) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(category.getName());
+        input.setSelection(input.length());
+        int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+        input.setPadding(padding, 0, padding, 0);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.scan_document_word_folder_name)
+                .setView(input)
+                .setPositiveButton(R.string.confirm, (dialog, which) -> {
+                    String name = input.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        Toast.makeText(this, R.string.name_empty, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    try {
+                        boolean renamed = FileRecordDatabase.getInstance(this)
+                                .renameCategory(category.getId(), name);
+                        if (!renamed) throw new IOException("文件夹已不存在");
+                        Toast.makeText(this, R.string.scan_document_word_folder_renamed,
+                                Toast.LENGTH_SHORT).show();
+                    } catch (Throwable error) {
+                        Toast.makeText(this, getString(
+                                R.string.scan_document_word_folder_failed, message(error)),
+                                Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void showWordFailure(Throwable error) {
+        setBusy(false, null);
+        Toast.makeText(this, getString(
+                R.string.scan_document_word_save_failed, message(error)), Toast.LENGTH_LONG).show();
     }
 
     private void shareDocument(String format) {
@@ -466,9 +798,9 @@ public final class ScanDocumentActivity extends AppCompatActivity
 
     @NonNull
     private static String safeFileName(String value) {
-        String clean = value == null ? "OCR扫描文档" : value.trim();
+        String clean = value == null ? "OCR扫描" : value.trim();
         clean = clean.replaceAll("[\\\\/:*?\"<>|]", "_");
-        return clean.isEmpty() ? "OCR扫描文档" : clean;
+        return clean.isEmpty() ? "OCR扫描" : clean;
     }
 
     @NonNull

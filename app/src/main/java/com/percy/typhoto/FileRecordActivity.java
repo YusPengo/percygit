@@ -402,7 +402,9 @@ public final class FileRecordActivity extends AppCompatActivity {
         documentImportLauncher.launch(new String[]{
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                "application/pdf"
+                "application/pdf",
+                "text/markdown",
+                "text/x-markdown"
         });
     }
 
@@ -794,7 +796,8 @@ public final class FileRecordActivity extends AppCompatActivity {
         String[] choices = new String[]{
                 getString(R.string.file_records_format_word),
                 getString(R.string.file_records_format_excel),
-                getString(R.string.file_records_format_pdf)
+                getString(R.string.file_records_format_pdf),
+                getString(R.string.file_records_format_markdown)
         };
         new AlertDialog.Builder(this)
                 .setTitle(R.string.file_records_select_document_format)
@@ -803,7 +806,9 @@ public final class FileRecordActivity extends AppCompatActivity {
                             ? FileRecordEntry.FORMAT_XLSX
                             : which == 2
                                     ? FileRecordEntry.FORMAT_PDF
-                                    : FileRecordEntry.FORMAT_DOCX;
+                                    : which == 3
+                                            ? FileRecordEntry.FORMAT_MARKDOWN
+                                            : FileRecordEntry.FORMAT_DOCX;
                     askDocumentName(format);
                 })
                 .setNegativeButton(R.string.cancel, null)
@@ -838,6 +843,9 @@ public final class FileRecordActivity extends AppCompatActivity {
         }
         if (FileRecordEntry.FORMAT_PDF.equals(format)) {
             return getString(R.string.file_records_default_pdf);
+        }
+        if (FileRecordEntry.FORMAT_MARKDOWN.equals(format)) {
+            return getString(R.string.file_records_default_markdown);
         }
         return getString(R.string.file_records_default_word);
     }

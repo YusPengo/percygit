@@ -278,6 +278,8 @@ public final class FileRecordAdapter
                 return "Excel\nXLSX";
             case FileRecordEntry.FORMAT_PDF:
                 return "PDF";
+            case FileRecordEntry.FORMAT_MARKDOWN:
+                return "Markdown\nMD";
             case FileRecordEntry.FORMAT_AUDIO:
                 return "语音";
             case FileRecordEntry.FORMAT_VIDEO:
@@ -308,6 +310,8 @@ public final class FileRecordAdapter
                 return view.getContext().getText(entry.isImported()
                         ? R.string.file_record_format_pdf_read_only
                         : R.string.file_record_format_pdf);
+            case FileRecordEntry.FORMAT_MARKDOWN:
+                return view.getContext().getText(R.string.file_record_format_markdown);
             case FileRecordEntry.FORMAT_AUDIO:
                 return view.getContext().getText(R.string.file_record_format_audio);
             case FileRecordEntry.FORMAT_VIDEO:

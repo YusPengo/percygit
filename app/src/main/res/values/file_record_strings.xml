@@ -38,10 +38,12 @@
     <string name="file_records_format_word">Word 文档（.docx）</string>
     <string name="file_records_format_excel">Excel 表格（.xlsx）</string>
     <string name="file_records_format_pdf">PDF 文档（.pdf）</string>
+    <string name="file_records_format_markdown">Markdown 文档（.md）</string>
     <string name="file_records_new_document_name">输入文档名称</string>
     <string name="file_records_default_word">新建Word文档</string>
     <string name="file_records_default_excel">新建Excel表格</string>
     <string name="file_records_default_pdf">新建PDF文档</string>
+    <string name="file_records_default_markdown">新建Markdown文档</string>
     <string name="file_records_import_success">已导入 %1$d 条记录</string>
     <string name="file_records_import_failed">导入失败：%1$s</string>
     <string name="file_records_operation_failed">操作失败：%1$s</string>

@@ -175,7 +175,7 @@ final class FileRecordThumbnailLoader {
         String extension = extension(entry.getName());
         drawText(canvas, extension, width * 0.06f, height * 0.2f,
                 Math.max(10f, width * 0.1f), BLUE, true, width * 0.88f);
-        String text = firstMeaningfulLine(entry.getEditableText());
+        String text = firstMeaningfulLine(DocumentRichText.plainText(entry.getEditableText()));
         if (text.isEmpty()) {
             text = entry.getName();
         }

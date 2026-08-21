@@ -1,15 +1,20 @@
 package com.percy.typhoto;
 
 import android.Manifest;
+import android.app.Activity;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.OrientationEventListener;
+import android.view.Surface;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -35,9 +40,16 @@ import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** 连续拍摄文档页面，并在每次拍摄后离线执行中文 OCR。 */
+/** 单拍或连续拍摄文档页面，并在每次拍摄后离线执行中文 OCR。 */
 public final class ScanDocumentCaptureActivity extends AppCompatActivity {
     public static final String EXTRA_FILE_ID = "scan_document_file_id";
+    public static final String EXTRA_CAPTURE_MODE = "scan_document_capture_mode";
+    public static final String EXTRA_COLOR_MODE = "scan_document_color_mode";
+    public static final String EXTRA_ADDED_PAGES = "scan_document_added_pages";
+    public static final String MODE_SINGLE = "single";
+    public static final String MODE_CONTINUOUS = "continuous";
+    public static final String COLOR_ORIGINAL = "original";
+    public static final String COLOR_BLACK_WHITE = "black_white";
 
     private final ExecutorService cameraExecutor = Executors.newSingleThreadExecutor();
     private final ActivityResultLauncher<String> cameraPermission =
@@ -56,8 +68,13 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
     private TextView countView;
     private ImageCapture imageCapture;
     private Camera camera;
+    private OrientationEventListener orientationListener;
     private long fileId;
     private int pageCount;
+    private int addedPageCount;
+    private int targetRotation = Surface.ROTATION_0;
+    private String captureMode = MODE_CONTINUOUS;
+    private String colorMode = COLOR_ORIGINAL;
     private boolean processing;
     private boolean torchEnabled;
     private boolean destroyed;
@@ -69,6 +86,10 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
         UiInsets.applySafeDrawing(findViewById(R.id.scan_document_capture_root));
 
         fileId = getIntent().getLongExtra(EXTRA_FILE_ID, -1L);
+        captureMode = MODE_SINGLE.equals(getIntent().getStringExtra(EXTRA_CAPTURE_MODE))
+                ? MODE_SINGLE : MODE_CONTINUOUS;
+        colorMode = COLOR_BLACK_WHITE.equals(getIntent().getStringExtra(EXTRA_COLOR_MODE))
+                ? COLOR_BLACK_WHITE : COLOR_ORIGINAL;
         database = new ScanDatabase(this);
         ScanRecordFile record = database.getFile(fileId);
         if (record == null || !record.isOcrDocument()) {
@@ -82,11 +103,24 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
         countView = findViewById(R.id.scan_document_capture_count);
         pageCount = database.queryDocumentPages(fileId).size();
         updateCount();
+        updateModeLabels();
 
-        findViewById(R.id.scan_document_capture_back).setOnClickListener(view -> finish());
-        findViewById(R.id.scan_document_capture_done).setOnClickListener(view -> finish());
+        findViewById(R.id.scan_document_capture_back).setOnClickListener(view -> finishWithResult());
+        findViewById(R.id.scan_document_capture_done).setOnClickListener(view -> finishWithResult());
         findViewById(R.id.scan_document_capture_torch).setOnClickListener(view -> toggleTorch());
         findViewById(R.id.scan_document_capture_button).setOnClickListener(view -> capturePage());
+        findViewById(R.id.scan_document_capture_mode).setOnClickListener(view -> {
+            captureMode = MODE_SINGLE.equals(captureMode) ? MODE_CONTINUOUS : MODE_SINGLE;
+            updateModeLabels();
+        });
+        findViewById(R.id.scan_document_color_mode).setOnClickListener(view -> {
+            colorMode = COLOR_BLACK_WHITE.equals(colorMode) ? COLOR_ORIGINAL : COLOR_BLACK_WHITE;
+            updateModeLabels();
+        });
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { finishWithResult(); }
+        });
+        startOrientationTracking();
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
@@ -109,6 +143,7 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
                 preview.setSurfaceProvider(previewView.getSurfaceProvider());
                 imageCapture = new ImageCapture.Builder()
                         .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+                        .setTargetRotation(targetRotation)
                         .build();
                 CameraSelector selector = provider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)
                         ? CameraSelector.DEFAULT_BACK_CAMERA : CameraSelector.DEFAULT_FRONT_CAMERA;
@@ -129,6 +164,7 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
 
     private void capturePage() {
         if (processing || imageCapture == null) return;
+        imageCapture.setTargetRotation(targetRotation);
         processing = true;
         setCaptureEnabled(false);
         int nextPage = pageCount + 1;
@@ -144,7 +180,14 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
         imageCapture.takePicture(options, cameraExecutor, new ImageCapture.OnImageSavedCallback() {
             @Override
             public void onImageSaved(@NonNull ImageCapture.OutputFileResults result) {
-                recognizeAndSave(output, nextPage);
+                try {
+                    ScanDocumentStorage.normalizeCapturedPage(
+                            output, COLOR_BLACK_WHITE.equals(colorMode));
+                    recognizeAndSave(output, nextPage);
+                } catch (Throwable error) {
+                    output.delete();
+                    runOnUiThread(() -> finishCaptureWithError(error));
+                }
             }
 
             @Override
@@ -178,6 +221,7 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
         try {
             database.addDocumentPage(fileId, imageFile.getAbsolutePath(), text);
             pageCount++;
+            addedPageCount++;
             updateCount();
             statusView.setText(getString(R.string.scan_document_capture_success, pageNumber));
         } catch (Throwable error) {
@@ -186,7 +230,55 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
         } finally {
             processing = false;
             setCaptureEnabled(true);
+            if (MODE_SINGLE.equals(captureMode) && addedPageCount > 0) {
+                finishWithResult();
+            }
         }
+    }
+
+    private void finishWithResult() {
+        if (processing) {
+            Toast.makeText(this, R.string.scan_document_processing_wait, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent result = new Intent();
+        result.putExtra(EXTRA_ADDED_PAGES, addedPageCount);
+        result.putExtra(EXTRA_CAPTURE_MODE, captureMode);
+        result.putExtra(EXTRA_COLOR_MODE, colorMode);
+        setResult(addedPageCount > 0 ? Activity.RESULT_OK : Activity.RESULT_CANCELED, result);
+        finish();
+    }
+
+    private void updateModeLabels() {
+        TextView mode = findViewById(R.id.scan_document_capture_mode);
+        TextView color = findViewById(R.id.scan_document_color_mode);
+        mode.setText(getString(R.string.scan_document_capture_mode_value,
+                getString(MODE_SINGLE.equals(captureMode)
+                        ? R.string.scan_document_capture_mode_single
+                        : R.string.scan_document_capture_mode_continuous)));
+        color.setText(getString(R.string.scan_document_color_mode_value,
+                getString(COLOR_BLACK_WHITE.equals(colorMode)
+                        ? R.string.scan_document_color_bw
+                        : R.string.scan_document_color_original)));
+    }
+
+    private void startOrientationTracking() {
+        orientationListener = new OrientationEventListener(this) {
+            @Override public void onOrientationChanged(int orientation) {
+                if (orientation == ORIENTATION_UNKNOWN) return;
+                if (orientation >= 45 && orientation < 135) {
+                    targetRotation = Surface.ROTATION_270;
+                } else if (orientation >= 135 && orientation < 225) {
+                    targetRotation = Surface.ROTATION_180;
+                } else if (orientation >= 225 && orientation < 315) {
+                    targetRotation = Surface.ROTATION_90;
+                } else {
+                    targetRotation = Surface.ROTATION_0;
+                }
+                if (imageCapture != null) imageCapture.setTargetRotation(targetRotation);
+            }
+        };
+        if (orientationListener.canDetectOrientation()) orientationListener.enable();
     }
 
     private void finishCaptureWithError(Throwable error) {
@@ -219,6 +311,7 @@ public final class ScanDocumentCaptureActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         destroyed = true;
+        if (orientationListener != null) orientationListener.disable();
         cameraExecutor.shutdownNow();
         if (recognizer != null) recognizer.close();
         if (database != null) database.close();

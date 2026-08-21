@@ -14,6 +14,7 @@ public final class FileRecordEntry {
     public static final String FORMAT_DOCX = "docx";
     public static final String FORMAT_XLSX = "xlsx";
     public static final String FORMAT_PDF = "pdf";
+    public static final String FORMAT_MARKDOWN = "md";
     public static final String FORMAT_AUDIO = "audio";
     public static final String FORMAT_VIDEO = "video";
     public static final String FORMAT_PHOTO = "photo";

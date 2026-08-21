@@ -5,9 +5,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.pdf.PdfDocument;
+import android.media.ExifInterface;
 import android.net.Uri;
 
 import androidx.annotation.NonNull;
@@ -21,6 +23,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Locale;
 import java.util.zip.ZipEntry;
@@ -28,6 +32,7 @@ import java.util.zip.ZipOutputStream;
 
 public final class ScanDocumentStorage {
     public static final String FORMAT_PDF = "pdf";
+    public static final String FORMAT_PDF_BW = "pdf_bw";
     public static final String FORMAT_DOCX = "docx";
     public static final String FORMAT_TXT = "txt";
     public static final String FORMAT_ZIP = "zip";
@@ -84,8 +89,9 @@ public final class ScanDocumentStorage {
         File directory = new File(context.getCacheDir(), "scan_exports");
         if (!directory.exists() && !directory.mkdirs()) throw new IOException("无法创建导出目录");
         clearOldExports(directory);
-        File output = new File(directory, safeName(title) + "." + format);
-        if (FORMAT_PDF.equals(format)) writePdf(output, pages);
+        File output = new File(directory, safeName(title) + "." + extension(format));
+        if (FORMAT_PDF.equals(format)) writePdf(output, pages, false);
+        else if (FORMAT_PDF_BW.equals(format)) writePdf(output, pages, true);
         else if (FORMAT_DOCX.equals(format)) {
             SimpleDocumentCodec.write(output, SimpleDocumentCodec.FORMAT_DOCX,
                     title, buildOcrText(pages));
@@ -109,7 +115,9 @@ public final class ScanDocumentStorage {
 
     @NonNull
     public static String mimeType(@NonNull String format) {
-        if (FORMAT_PDF.equals(format)) return "application/pdf";
+        if (FORMAT_PDF.equals(format) || FORMAT_PDF_BW.equals(format)) {
+            return "application/pdf";
+        }
         if (FORMAT_DOCX.equals(format)) {
             return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
         }
@@ -117,7 +125,63 @@ public final class ScanDocumentStorage {
         return "application/zip";
     }
 
-    private static void writePdf(File output, List<ScanDocumentPage> pages) throws IOException {
+    @NonNull
+    public static String extension(@NonNull String format) {
+        return FORMAT_PDF_BW.equals(format) ? FORMAT_PDF : format;
+    }
+
+    /**
+     * 按拍摄时写入的 EXIF 方向将图片像素转正；黑白模式同时生成灰度页面。
+     * 处理完成后 EXIF 方向归一，后续 PDF、Word 缩略图和系统相册方向保持一致。
+     */
+    public static void normalizeCapturedPage(@NonNull File image, boolean blackWhite)
+            throws IOException {
+        if (!image.isFile()) throw new IOException("扫描图片不存在");
+        int orientation;
+        try {
+            orientation = new ExifInterface(image.getAbsolutePath()).getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+        } catch (RuntimeException error) {
+            orientation = ExifInterface.ORIENTATION_NORMAL;
+        }
+        if (orientation == ExifInterface.ORIENTATION_NORMAL && !blackWhite) return;
+
+        Bitmap source = decodeForExport(image, 3200);
+        if (source == null) throw new IOException("无法读取扫描图片");
+        Bitmap oriented = source;
+        Bitmap outputBitmap = null;
+        File staging = File.createTempFile(".page-", ".jpg", image.getParentFile());
+        try {
+            Matrix matrix = exifMatrix(orientation);
+            if (!matrix.isIdentity()) {
+                oriented = Bitmap.createBitmap(source, 0, 0,
+                        source.getWidth(), source.getHeight(), matrix, true);
+            }
+            if (blackWhite) {
+                outputBitmap = createDocumentBlackWhite(oriented);
+            } else {
+                outputBitmap = oriented;
+            }
+            try (OutputStream stream = new BufferedOutputStream(new FileOutputStream(staging))) {
+                if (!outputBitmap.compress(Bitmap.CompressFormat.JPEG, 94, stream)) {
+                    throw new IOException("无法编码扫描图片");
+                }
+            }
+            Files.move(staging.toPath(), image.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (OutOfMemoryError error) {
+            throw new IOException("扫描图片分辨率过高，方向处理内存不足", error);
+        } finally {
+            if (staging.exists()) staging.delete();
+            if (outputBitmap != null && outputBitmap != oriented && !outputBitmap.isRecycled()) {
+                outputBitmap.recycle();
+            }
+            if (oriented != source && !oriented.isRecycled()) oriented.recycle();
+            if (!source.isRecycled()) source.recycle();
+        }
+    }
+
+    private static void writePdf(
+            File output, List<ScanDocumentPage> pages, boolean blackWhite) throws IOException {
         PdfDocument document = new PdfDocument();
         try {
             int pageNumber = 0;
@@ -139,7 +203,10 @@ public final class ScanDocumentStorage {
                 float left = (1240 - width) / 2f;
                 float top = (1754 - 30 - height) / 2f;
                 Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-                canvas.drawBitmap(bitmap, null, new RectF(left, top, left + width, top + height), paint);
+                Bitmap rendered = blackWhite ? createDocumentBlackWhite(bitmap) : bitmap;
+                canvas.drawBitmap(rendered, null,
+                        new RectF(left, top, left + width, top + height), paint);
+                if (rendered != bitmap && !rendered.isRecycled()) rendered.recycle();
                 paint.setColor(0xFF475467);
                 paint.setTextSize(18f);
                 paint.setTextAlign(Paint.Align.CENTER);
@@ -195,6 +262,104 @@ public final class ScanDocumentStorage {
         return BitmapFactory.decodeFile(file.getAbsolutePath(), options);
     }
 
+    private static Matrix exifMatrix(int orientation) {
+        Matrix matrix = new Matrix();
+        if (orientation == ExifInterface.ORIENTATION_FLIP_HORIZONTAL) {
+            matrix.setScale(-1f, 1f);
+        } else if (orientation == ExifInterface.ORIENTATION_ROTATE_180) {
+            matrix.setRotate(180f);
+        } else if (orientation == ExifInterface.ORIENTATION_FLIP_VERTICAL) {
+            matrix.setRotate(180f);
+            matrix.postScale(-1f, 1f);
+        } else if (orientation == ExifInterface.ORIENTATION_TRANSPOSE) {
+            matrix.setRotate(90f);
+            matrix.postScale(-1f, 1f);
+        } else if (orientation == ExifInterface.ORIENTATION_ROTATE_90) {
+            matrix.setRotate(90f);
+        } else if (orientation == ExifInterface.ORIENTATION_TRANSVERSE) {
+            matrix.setRotate(-90f);
+            matrix.postScale(-1f, 1f);
+        } else if (orientation == ExifInterface.ORIENTATION_ROTATE_270) {
+            matrix.setRotate(270f);
+        }
+        return matrix;
+    }
+
+    /**
+     * 文档扫描黑白效果：按局部亮度自适应二值化，输出只包含白色背景和黑色文字/线条。
+     * 与简单降低饱和度不同，阴影和偏色纸张会被提亮为白底。
+     */
+    private static Bitmap createDocumentBlackWhite(Bitmap source) throws IOException {
+        int width = source.getWidth();
+        int height = source.getHeight();
+        if (width <= 0 || height <= 0) throw new IOException("扫描图片尺寸无效");
+        long pixelCount = (long) width * height;
+        if (pixelCount > 12_000_000L) throw new IOException("扫描图片尺寸过大");
+        final int tileSize = 64;
+        int tileColumns = (width + tileSize - 1) / tileSize;
+        int tileRows = (height + tileSize - 1) / tileSize;
+        try {
+            int[] pixels = new int[(int) pixelCount];
+            source.getPixels(pixels, 0, width, 0, 0, width, height);
+            long[] sums = new long[tileColumns * tileRows];
+            int[] counts = new int[sums.length];
+            for (int y = 0; y < height; y++) {
+                int tileY = y / tileSize;
+                int row = y * width;
+                for (int x = 0; x < width; x++) {
+                    int color = pixels[row + x];
+                    int luminance = (((color >> 16) & 0xFF) * 77
+                            + ((color >> 8) & 0xFF) * 150
+                            + (color & 0xFF) * 29) >> 8;
+                    int tile = tileY * tileColumns + x / tileSize;
+                    sums[tile] += luminance;
+                    counts[tile]++;
+                }
+            }
+            int[] means = new int[sums.length];
+            for (int tile = 0; tile < sums.length; tile++) {
+                means[tile] = counts[tile] == 0 ? 255 : (int) (sums[tile] / counts[tile]);
+            }
+            int[] thresholds = new int[sums.length];
+            for (int tileY = 0; tileY < tileRows; tileY++) {
+                for (int tileX = 0; tileX < tileColumns; tileX++) {
+                    int total = 0;
+                    int nearby = 0;
+                    for (int offsetY = -1; offsetY <= 1; offsetY++) {
+                        int neighborY = tileY + offsetY;
+                        if (neighborY < 0 || neighborY >= tileRows) continue;
+                        for (int offsetX = -1; offsetX <= 1; offsetX++) {
+                            int neighborX = tileX + offsetX;
+                            if (neighborX < 0 || neighborX >= tileColumns) continue;
+                            total += means[neighborY * tileColumns + neighborX];
+                            nearby++;
+                        }
+                    }
+                    int localMean = nearby == 0 ? 255 : total / nearby;
+                    thresholds[tileY * tileColumns + tileX] =
+                            Math.max(45, Math.min(225, localMean - 18));
+                }
+            }
+            for (int y = 0; y < height; y++) {
+                int tileY = y / tileSize;
+                int row = y * width;
+                for (int x = 0; x < width; x++) {
+                    int color = pixels[row + x];
+                    int luminance = (((color >> 16) & 0xFF) * 77
+                            + ((color >> 8) & 0xFF) * 150
+                            + (color & 0xFF) * 29) >> 8;
+                    int threshold = thresholds[tileY * tileColumns + x / tileSize];
+                    pixels[row + x] = luminance >= threshold ? Color.WHITE : Color.BLACK;
+                }
+            }
+            Bitmap result = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            result.setPixels(pixels, 0, width, 0, 0, width, height);
+            return result;
+        } catch (OutOfMemoryError error) {
+            throw new IOException("生成白底黑字扫描效果时内存不足", error);
+        }
+    }
+
     private static InputStream requireInput(Context context, Uri uri) throws IOException {
         InputStream input = context.getContentResolver().openInputStream(uri);
         if (input == null) throw new IOException("无法读取所选图片");
@@ -218,9 +383,9 @@ public final class ScanDocumentStorage {
     }
 
     private static String safeName(String name) {
-        String clean = name == null ? "OCR扫描文档" : name.trim();
+        String clean = name == null ? "OCR扫描" : name.trim();
         clean = clean.replaceAll("[\\\\/:*?\"<>|]", "_");
-        return clean.isEmpty() ? "OCR扫描文档" : clean;
+        return clean.isEmpty() ? "OCR扫描" : clean;
     }
 
     private static void clearOldExports(File directory) {

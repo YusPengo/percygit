@@ -8,8 +8,8 @@ android {
         applicationId "com.percy.typhoto"
         minSdk 29
         targetSdk 35
-        versionCode 34
-        versionName "10.9.4"
+        versionCode 36
+        versionName "10.11.0"
 
         vectorDrawables.useSupportLibrary = true
     }
