@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screen_capture_overlay_root"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:background="@drawable/bg_screen_overlay"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="4dp">
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_overlay_return"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.45"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:background="@android:color/transparent"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:padding="2dp"
+        android:text="@string/screen_capture_overlay_return"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_black" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_overlay_screenshot"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.75"
+        android:background="@android:color/transparent"
+        android:includeFontPadding="false"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:padding="2dp"
+        android:text="@string/screen_capture_screenshot"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_black"
+        android:textSize="11sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_overlay_record"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:background="@android:color/transparent"
+        android:includeFontPadding="false"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:padding="2dp"
+        android:text="@string/screen_capture_record"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_black" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_overlay_share"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:background="@android:color/transparent"
+        android:includeFontPadding="false"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:padding="2dp"
+        android:text="@string/screen_capture_overlay_save_share"
+        android:textAllCaps="false"
+        android:textColor="@color/ty_black" />
+</LinearLayout>

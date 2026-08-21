@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/barcode_scanner_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EDF4F8" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:background="@drawable/bg_scan_toolbar" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/scanner_back" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/accessibility_back" android:src="@drawable/ic_arrow_back" />
+        <TextView android:id="@+id/scanner_title" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:textColor="@color/ty_white" android:textSize="20sp" android:textStyle="bold" />
+        <TextView android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="◎" android:textColor="@color/ty_white" android:textSize="28sp" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="270dp" android:layout_margin="10dp">
+        <androidx.camera.view.PreviewView android:id="@+id/scanner_preview" android:layout_width="match_parent" android:layout_height="match_parent" app:implementationMode="performance" app:scaleType="fillCenter" />
+        <com.percy.typhoto.ScanFrameOverlayView android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/scanner_camera_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:gravity="center" android:padding="14dp" android:text="@string/scan_camera_hint" android:textColor="@color/ty_white" android:textSize="17sp" android:textStyle="bold" />
+    </FrameLayout>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="66dp" android:layout_marginHorizontal="10dp" android:background="@color/ty_primary" android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:orientation="horizontal">
+            <TextView android:id="@+id/scanner_manual" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_manual" />
+            <TextView android:id="@+id/scanner_ocr" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_ocr" />
+            <TextView android:id="@+id/scanner_batch" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_batch" />
+            <TextView android:id="@+id/scanner_album" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_album" />
+            <TextView android:id="@+id/scanner_popup" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_popup" />
+            <TextView android:id="@+id/scanner_torch" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_torch" />
+            <TextView android:id="@+id/scanner_settings" style="@style/Widget.Ty.ScanTool" android:text="@string/scan_tool_settings" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="14dp">
+        <TextView android:id="@+id/scanner_summary" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:textColor="@color/ty_text_primary" android:textSize="15sp" android:textStyle="bold" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/scanner_auto_count" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/scan_auto_count" android:textColor="@color/ty_text_primary" android:textSize="13sp" />
+        <TextView android:id="@+id/scanner_blocklist" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingStart="10dp" android:text="@string/scan_blocklist" android:textColor="#FFE83A62" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/scanner_list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="10dp" />
+        <TextView android:id="@+id/scanner_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="@string/scan_record_empty" android:textColor="@color/ty_text_secondary" android:textSize="14sp" />
+    </FrameLayout>
+</LinearLayout>

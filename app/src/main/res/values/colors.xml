@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ty_black">#FF111111</color>
+    <color name="ty_white">#FFFFFFFF</color>
+    <color name="ty_background">#FFF4F5F7</color>
+    <color name="ty_surface">#FFFFFFFF</color>
+    <color name="ty_primary">#FF155EEF</color>
+    <color name="ty_primary_dark">#FF0B3D91</color>
+    <color name="ty_text_primary">#FF101828</color>
+    <color name="ty_text_secondary">#FF475467</color>
+    <color name="ty_divider">#FFD0D5DD</color>
+    <color name="ty_progress_overlay">#E6FFFFFF</color>
+    <color name="todo_overdue">#FFD92D20</color>
+    <color name="todo_completed">#FF667085</color>
+    <color name="todo_success">#FF039855</color>
+    <color name="todo_quadrant_one">#FFE5484D</color>
+    <color name="todo_quadrant_two">#FFF59E0B</color>
+    <color name="todo_quadrant_three">#FF2E90FA</color>
+    <color name="todo_quadrant_four">#FF12B76A</color>
+    <color name="ic_launcher_transparent">#00000000</color>
+</resources>

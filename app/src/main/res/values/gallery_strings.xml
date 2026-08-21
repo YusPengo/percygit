@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_gallery_title">照片和视频</string>
+    <string name="media_gallery_empty">暂无照片和视频</string>
+    <string name="import_photo">导入照片</string>
+    <string name="import_video">导入视频</string>
+    <string name="media_type_photo">照片</string>
+    <string name="media_type_video">▶ 视频</string>
+    <string name="media_captured_at">拍摄/导入时间\n%1$s</string>
+    <string name="accessibility_media_item">%1$s：%2$s</string>
+    <string name="load_media_failed">照片和视频加载失败</string>
+    <string name="media_import_running">正在导入媒体…</string>
+    <string name="media_import_success">成功导入 %1$d 项媒体</string>
+    <string name="media_import_partial">已导入 %1$d 项，%2$d 项失败：%3$s</string>
+    <string name="media_import_failed">导入失败：%1$s</string>
+    <string name="video_editor_unavailable">视频编辑页面暂不可用</string>
+</resources>

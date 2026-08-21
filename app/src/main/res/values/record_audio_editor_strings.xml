@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_audio_editor_title">语音记录编辑</string>
+    <string name="record_audio_preview">语音预览</string>
+    <string name="record_audio_play">播放</string>
+    <string name="record_audio_pause">暂停</string>
+    <string name="record_audio_set_start">设为开始</string>
+    <string name="record_audio_set_end">设为结束</string>
+    <string name="record_audio_rename">重命名</string>
+    <string name="record_audio_category">类别</string>
+    <string name="record_audio_save">保存裁剪</string>
+    <string name="record_audio_export">导出</string>
+    <string name="record_audio_trim_start">开始时间（毫秒）</string>
+    <string name="record_audio_trim_end">结束时间（毫秒）</string>
+    <string name="record_audio_time_default">00:00.000 / 00:00.000</string>
+    <string name="record_audio_invalid_range">请输入有效裁剪范围：开始时间必须小于结束时间</string>
+    <string name="record_audio_processing">正在保存语音：%1$d%%</string>
+    <string name="record_audio_time_value">%1$s / %2$s</string>
+    <string name="record_audio_saved">语音裁剪已保存</string>
+    <string name="record_audio_load_failed">无法加载语音记录</string>
+    <string name="record_audio_save_failed">语音保存失败：%1$s</string>
+</resources>

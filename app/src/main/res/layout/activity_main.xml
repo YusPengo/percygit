@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/main_page_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/page_feature_home"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="28dp">
+
+                <EditText
+                    android:id="@+id/home_feature_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_home_search"
+                    android:drawableStart="@drawable/ic_home_search"
+                    android:drawablePadding="10dp"
+                    android:hint="@string/main_home_search_hint"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ty_text_primary"
+                    android:textColorHint="@color/ty_text_secondary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/home_feature_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/main_home_title"
+                    android:textColor="@color/ty_text_primary"
+                    android:textSize="25sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/home_feature_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/main_home_subtitle"
+                    android:textColor="@color/ty_text_secondary"
+                    android:textSize="14sp" />
+
+                <GridLayout
+                    android:id="@+id/home_feature_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:columnCount="2"
+                    android:orientation="horizontal"
+                    android:useDefaultMargins="false">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_capture_center"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_capture"
+                        android:text="@string/main_feature_capture_center" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_file_records"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_records"
+                        android:text="@string/main_feature_file_records" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_scan"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_scan"
+                        android:text="@string/main_feature_scan" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_object_recognition"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_object_recognition"
+                        android:text="@string/main_feature_object_recognition" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_todo"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_todo"
+                        android:text="@string/main_feature_todo" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_countdown_reminder"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_countdown_reminder"
+                        android:text="@string/main_feature_countdown_reminder" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/home_feature_screen_capture"
+                        style="@style/Widget.Ty.HomeFeatureButton"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:drawableTop="@drawable/ic_home_screen_capture"
+                        android:text="@string/main_feature_screen_capture" />
+
+                </GridLayout>
+
+                <TextView
+                    android:id="@+id/home_feature_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:gravity="center"
+                    android:minHeight="88dp"
+                    android:text="@string/main_home_no_results"
+                    android:textColor="@color/ty_text_secondary"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/page_home"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="52dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="32dp">
+
+                <ImageView
+                    android:id="@+id/ty_logo"
+                    android:layout_width="148dp"
+                    android:layout_height="148dp"
+                    android:contentDescription="@string/accessibility_logo"
+                    android:src="@drawable/ic_ty_logo" />
+
+                <TextView
+                    android:id="@+id/main_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:text="@string/main_title"
+                    android:textColor="@color/ty_text_primary"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/main_subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:maxLines="3"
+                    android:text="@string/main_subtitle"
+                    android:textColor="@color/ty_text_secondary"
+                    android:textSize="15sp" />
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="64dp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/button_home_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_primary_button"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minHeight="58dp"
+                    android:text="@string/main_enter_capture"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ty_white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/button_home_media"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_secondary_button"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minHeight="58dp"
+                    android:text="@string/photo_results"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ty_text_primary"
+                    android:textSize="18sp" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/page_capture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="32dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="32dp">
+
+                <ImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:contentDescription="@string/accessibility_logo"
+                    android:src="@drawable/ic_ty_logo" />
+
+                <TextView
+                    android:id="@+id/capture_page_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center"
+                    android:text="@string/main_capture_title"
+                    android:textColor="@color/ty_text_primary"
+                    android:textSize="27sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/capture_page_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:maxLines="3"
+                    android:text="@string/main_capture_subtitle"
+                    android:textColor="@color/ty_text_secondary"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="42dp"
+                    android:background="@drawable/bg_main_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/button_capture_photo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_primary_button"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:minHeight="62dp"
+                        android:text="@string/main_capture_photo"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ty_white"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/button_capture_video"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_secondary_button"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:minHeight="62dp"
+                        android:text="@string/main_capture_video"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ty_text_primary"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/rename_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ty_surface"
+        android:gravity="center"
+        android:minHeight="36dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/main_rename_note"
+        android:textColor="@color/ty_text_secondary"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:id="@+id/main_bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_main_tab_bar"
+        android:elevation="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="8dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/tab_home"
+            android:layout_width="112dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_main_tab"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="@string/main_tab_home"
+            android:textAllCaps="false"
+            android:textColor="@color/main_tab_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:stateListAnimator="@null" />
+
+        <HorizontalScrollView
+            android:id="@+id/main_tab_scroll"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="false"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/tab_capture"
+                    android:layout_width="144dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_main_tab"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="@string/main_tab_capture"
+                    android:textAllCaps="false"
+                    android:textColor="@color/main_tab_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:stateListAnimator="@null" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/tab_file_records"
+                    android:layout_width="144dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_main_tab"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="@string/main_tab_file_records"
+                    android:textAllCaps="false"
+                    android:textColor="@color/main_tab_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:stateListAnimator="@null" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/tab_scan"
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_main_tab"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="@string/main_tab_scan"
+                    android:textAllCaps="false"
+                    android:textColor="@color/main_tab_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:stateListAnimator="@null" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/tab_object_recognition"
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_main_tab"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="@string/main_tab_object_recognition"
+                    android:textAllCaps="false"
+                    android:textColor="@color/main_tab_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:stateListAnimator="@null" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/tab_todo"
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_main_tab"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="@string/main_tab_todo"
+                    android:textAllCaps="false"
+                    android:textColor="@color/main_tab_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:stateListAnimator="@null" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+</LinearLayout>

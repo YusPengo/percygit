@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TyPhoto" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/ty_primary</item>
+        <item name="colorPrimaryDark">@color/ty_primary_dark</item>
+        <item name="colorAccent">@color/ty_primary</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/ty_background</item>
+        <item name="android:navigationBarColor">@color/ty_surface</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

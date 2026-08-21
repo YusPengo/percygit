@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="4dp">
+    <EditText android:id="@+id/scan_custom_name" style="@style/Widget.Ty.ScanDetailInput" android:layout_width="0dp" android:layout_weight="0.38" android:hint="@string/scan_custom_name" />
+    <EditText android:id="@+id/scan_custom_value" style="@style/Widget.Ty.ScanDetailInput" android:layout_width="0dp" android:layout_marginStart="6dp" android:layout_weight="0.52" android:hint="@string/scan_custom_value" />
+    <TextView android:id="@+id/scan_custom_remove" android:layout_width="42dp" android:layout_height="48dp" android:gravity="center" android:text="×" android:textColor="#FFFF1D1D" android:textSize="24sp" />
+</LinearLayout>

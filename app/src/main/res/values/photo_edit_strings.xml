@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_mosaic">马赛克</string>
+    <string name="photo_duration">持续时间</string>
+    <string name="photo_duration_title">照片视频持续时间</string>
+    <string name="photo_duration_note">静态 JPG 没有时间轴。此设置仅在选择背景音乐后，控制导出 MP4 的总显示时长；普通 JPG 中的标注和马赛克会永久保存。范围：1 至 600 秒。</string>
+    <string name="photo_duration_seconds">持续时间（秒）</string>
+    <string name="photo_duration_save">保存时长</string>
+    <string name="photo_duration_invalid">请输入 1 至 600 之间的整数秒数</string>
+    <string name="photo_duration_status">照片视频持续时间：%1$d 秒（用于背景音乐 MP4）</string>
+    <string name="photo_duration_status_default">照片视频持续时间：5 秒（用于背景音乐 MP4）</string>
+    <string name="photo_duration_updated">照片视频持续时间已设为 %1$d 秒，点击“保存”后生效</string>
+    <string name="photo_music_note_duration">已设置照片视频持续时间为 %1$d 秒。选择背景音乐并保存后，会生成对应时长的 MP4；普通 JPG 标注和马赛克仍会永久保留。</string>
+    <string name="exporting_photo_music_duration">正在生成 %1$d 秒音乐照片视频… %2$d%%</string>
+    <string name="photo_music_save_success_duration">标注照片与 %1$d 秒音乐视频已分别保存。</string>
+    <string name="photo_rotate_90">旋转90°</string>
+    <string name="photo_crop">裁剪</string>
+    <string name="photo_rotated">已顺时针旋转90°，点击保存后写入新图片</string>
+    <string name="photo_transform_failed">图片处理失败：%1$s</string>
+    <string name="photo_transform_unavailable">当前图片无法执行该操作</string>
+    <string name="photo_crop_apply">应用裁剪</string>
+    <string name="crop_reset">重置</string>
+    <string name="crop_drag_hint">拖动四个蓝色角点调整裁剪范围，完成后点击“应用裁剪”。</string>
+    <string name="crop_unchanged">裁剪范围未改变。</string>
+    <string name="photo_crop_invalid">裁剪比例无效，或裁剪后的图片尺寸过小</string>
+    <string name="photo_crop_applied">裁剪已应用到预览，点击保存后写入新图片</string>
+</resources>

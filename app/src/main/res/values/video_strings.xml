@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_editor_title">视频标注</string>
+    <string name="video_name">视频名称：%1$s</string>
+    <string name="video_load_failed">视频加载失败：%1$s</string>
+    <string name="play">播放</string>
+    <string name="pause">暂停</string>
+    <string name="annotation_duration">持续时间</string>
+    <string name="annotation_duration_title">设置标记持续时间</string>
+    <string name="annotation_start_ms">开始时间（毫秒）</string>
+    <string name="annotation_end_ms">结束时间（毫秒）</string>
+    <string name="annotation_not_selected">请先选择一个标记。</string>
+    <string name="annotation_time_invalid">时间无效，须满足 0 ≤ 开始时间 &lt; 结束时间 ≤ 视频总时长。</string>
+    <string name="background_music">背景音乐</string>
+    <string name="music_not_selected">未选择背景音乐</string>
+    <string name="music_selected">背景音乐：%1$s</string>
+    <string name="choose_music">选择音乐</string>
+    <string name="replace_music">替换音乐</string>
+    <string name="remove_music">移除音乐</string>
+    <string name="video_time_format">%1$s / %2$s</string>
+    <string name="video_time_initial">00:00 / 00:00</string>
+    <string name="exporting_video">正在导出视频… %1$d%%</string>
+    <string name="export_video_success">视频已保存到 Movies/Ty/Edited</string>
+    <string name="export_video_failed">视频导出失败：%1$s</string>
+    <string name="cancel_export">取消导出</string>
+    <string name="export_cancelled">已取消视频导出。</string>
+    <string name="video_unsaved_message">当前视频仍有未保存的标注或背景音乐修改。</string>
+    <string name="share_media_title">分享照片或视频</string>
+    <string name="photo_music_picker_failed">无法打开系统音乐选择器。</string>
+    <string name="project_state_save_failed">媒体已导出，但可编辑工程状态保存失败。</string>
+</resources>

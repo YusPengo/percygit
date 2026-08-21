@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/scan_detail_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EDF4F8" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:background="@drawable/bg_scan_toolbar" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/scan_detail_back" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/accessibility_back" android:src="@drawable/ic_arrow_back" />
+        <TextView android:id="@+id/scan_detail_log" android:layout_width="72dp" android:layout_height="42dp" android:background="@drawable/bg_secondary_button" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/scan_log" android:textColor="@color/ty_primary" android:textSize="13sp" />
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/scan_detail_title" android:textColor="@color/ty_white" android:textSize="21sp" android:textStyle="bold" />
+        <Space android:layout_width="72dp" android:layout_height="1dp" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_scan_item" android:orientation="vertical" android:padding="14dp">
+                <EditText android:id="@+id/scan_detail_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@android:color/transparent" android:maxLines="4" android:textColor="@color/ty_text_primary" android:textSize="24sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/scan_detail_format" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:textColor="@color/ty_text_secondary" android:textSize="16sp" />
+                    <TextView android:id="@+id/scan_detail_copy" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingHorizontal="8dp" android:text="@string/scan_copy_content" android:textColor="@color/ty_primary" android:textSize="15sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/scan_detail_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ty_text_secondary" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:orientation="horizontal">
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/scan_detail_barcode" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_secondary_button" android:text="@string/scan_generate_barcode" android:textAllCaps="false" android:textColor="@color/ty_text_primary" android:textSize="14sp" />
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/scan_detail_qr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_secondary_button" android:text="@string/scan_generate_qr" android:textAllCaps="false" android:textColor="@color/ty_text_primary" android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_scan_item" android:orientation="vertical" android:padding="12dp">
+                <EditText android:id="@+id/scan_detail_quantity" style="@style/Widget.Ty.ScanDetailInput" android:hint="@string/scan_quantity" android:inputType="number" />
+                <EditText android:id="@+id/scan_detail_weight" style="@style/Widget.Ty.ScanDetailInput" android:layout_marginTop="6dp" android:hint="@string/scan_weight" android:inputType="numberDecimal" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/scan_note_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_scan_item" android:orientation="vertical" android:padding="10dp" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/scan_custom_add" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:background="@drawable/bg_secondary_button" android:text="@string/scan_custom_add" android:textAllCaps="false" android:textColor="@color/ty_primary" />
+            <LinearLayout android:id="@+id/scan_custom_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/scan_detail_upload" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:background="@drawable/bg_secondary_button" android:text="@string/scan_upload_photo" android:textAllCaps="false" android:textColor="@color/ty_text_primary" />
+            <ImageView android:id="@+id/scan_detail_photo" android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginTop="8dp" android:adjustViewBounds="true" android:contentDescription="@string/scan_upload_photo" android:scaleType="centerCrop" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="68dp" android:background="@color/ty_surface" android:gravity="center" android:orientation="horizontal" android:padding="8dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/scan_detail_delete" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#FFFF1010" android:text="@string/scan_delete" android:textAllCaps="false" android:textColor="@color/ty_white" android:textSize="17sp" android:textStyle="bold" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/scan_detail_save" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="10dp" android:layout_weight="1" android:background="@drawable/bg_scan_toolbar" android:text="@string/save" android:textAllCaps="false" android:textColor="@color/ty_white" android:textSize="17sp" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

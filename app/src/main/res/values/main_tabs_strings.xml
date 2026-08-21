@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_tab_home">首页</string>
+    <string name="main_tab_capture">拍摄</string>
+    <string name="main_tab_file_records">文件记录</string>
+    <string name="main_tab_scan">扫描</string>
+    <string name="main_tab_object_recognition">识物</string>
+    <string name="main_tab_todo">待办</string>
+    <string name="main_home_search_hint">搜索功能，例如：拍照、文件记录、马赛克</string>
+    <string name="main_home_title">全部功能</string>
+    <string name="main_home_subtitle">搜索或点击功能项可直接进入并操作</string>
+    <string name="main_home_no_results">未找到相关功能，请尝试其他名称</string>
+    <string name="main_share_no_supported_files">分享内容不包含可读取的文件</string>
+    <string name="main_feature_capture_center">拍摄中心</string>
+    <string name="main_feature_file_records">文件记录</string>
+    <string name="main_feature_scan">扫描</string>
+    <string name="main_feature_object_recognition">识物</string>
+    <string name="main_feature_todo">待办</string>
+    <string name="main_feature_countdown_reminder">倒记提醒</string>
+    <string name="main_feature_screen_capture">录屏截图</string>
+    <string name="main_rename_note">主页面标签或选项按住 2 秒可修改名称</string>
+    <string name="main_enter_capture">进入拍摄</string>
+    <string name="main_capture_title">拍摄</string>
+    <string name="main_capture_subtitle">进入相机后可随时切换拍照或录像模式</string>
+    <string name="main_capture_photo">拍照</string>
+    <string name="main_capture_video">录像</string>
+    <string name="main_open_gallery">打开照片和视频</string>
+    <string name="main_media_import">导入照片\n导入视频</string>
+    <string name="main_media_combine">图片拼图\n视频拼接</string>
+    <string name="main_media_edit">标注 · 裁剪\n马赛克 · 旋转</string>
+    <string name="main_media_output">背景音乐 · 持续时间\n保存 · 分享</string>
+</resources>

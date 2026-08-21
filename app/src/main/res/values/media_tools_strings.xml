@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_collage">图片拼图</string>
+    <string name="video_concat">视频拼接</string>
+    <string name="photo_collage_count_error">请选择 2 至 9 张图片</string>
+    <string name="media_rename_title">修改媒体文件名</string>
+    <string name="media_rename_hint">请输入不含扩展名的文件名</string>
+    <string name="media_rename_extension">扩展名将保留为 %1$s</string>
+    <string name="media_rename_running">正在保存文件名…</string>
+    <string name="media_rename_success">文件名已保存</string>
+    <string name="media_rename_failed">文件名保存失败：%1$s</string>
+    <string name="media_name_hold_description">%1$s。按住 2 秒可修改真实文件名</string>
+</resources>
